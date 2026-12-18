@@ -1,6 +1,6 @@
 # Agent Integration
 
-How to install and use `@booklib/skills` with different AI coding assistants.
+How to install and use `clean-code-skills` with different AI coding assistants.
 
 ## What gets installed
 
@@ -15,18 +15,18 @@ Each install creates up to three things in your project (or globally with `--glo
 The fastest way to install is by **profile** — one command installs the right skills, commands, and agent for your language or domain:
 
 ```bash
-npx @booklib/skills add --profile=python        # Python
-npx @booklib/skills add --profile=ts            # TypeScript / JavaScript
-npx @booklib/skills add --profile=jvm           # Java + Kotlin + Spring Boot
-npx @booklib/skills add --profile=rust          # Rust
-npx @booklib/skills add --profile=architecture  # DDD, microservices, system design
-npx @booklib/skills add --profile=data          # Pipelines, ETL, storage
-npx @booklib/skills add --profile=ui            # UI design, charts, animations
-npx @booklib/skills add --profile=lean          # Lean Startup practices
-npx @booklib/skills add --profile=core          # Routing + general quality (good default)
+npx github:zzzhangjian/clean-code-skills add --profile=python        # Python
+npx github:zzzhangjian/clean-code-skills add --profile=ts            # TypeScript / JavaScript
+npx github:zzzhangjian/clean-code-skills add --profile=jvm           # Java + Kotlin + Spring Boot
+npx github:zzzhangjian/clean-code-skills add --profile=rust          # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=architecture  # DDD, microservices, system design
+npx github:zzzhangjian/clean-code-skills add --profile=data          # Pipelines, ETL, storage
+npx github:zzzhangjian/clean-code-skills add --profile=ui            # UI design, charts, animations
+npx github:zzzhangjian/clean-code-skills add --profile=lean          # Lean Startup practices
+npx github:zzzhangjian/clean-code-skills add --profile=core          # Routing + general quality (good default)
 
 # Or install everything
-npx @booklib/skills add --all
+npx github:zzzhangjian/clean-code-skills add --all
 ```
 
 Add `--global` to any command to install to `~/.claude/` instead of the project directory.
@@ -39,13 +39,13 @@ Add `--global` to any command to install to `~/.claude/` instead of the project 
 
 ```bash
 # Recommended — install by profile
-npx @booklib/skills add --profile=ts --global
+npx github:zzzhangjian/clean-code-skills add --profile=ts --global
 
 # Everything
-npx @booklib/skills add --all --global
+npx github:zzzhangjian/clean-code-skills add --all --global
 
 # Single skill
-npx @booklib/skills add effective-typescript
+npx github:zzzhangjian/clean-code-skills add effective-typescript
 ```
 
 ### How skills trigger
@@ -67,7 +67,7 @@ Each profile also installs companion slash commands:
 Agents are autonomous reviewers installed to `.claude/agents/`. Invoke with `@`:
 
 ```
-@booklib-reviewer         # auto-routes to the right skill
+@skills-reviewer         # auto-routes to the right skill
 @python-reviewer          # Python: effective-python + asyncio + scraping
 @ts-reviewer              # TypeScript: effective-typescript + clean-code
 @jvm-reviewer             # Java/Kotlin: effective-java + kotlin + spring-boot
@@ -79,13 +79,13 @@ Agents are autonomous reviewers installed to `.claude/agents/`. Invoke with `@`:
 
 ### Skill suggestion hook
 
-`add --all` also installs a `UserPromptSubmit` hook (`booklib-suggest.js`) that detects when you're asking to review code and suggests the relevant skill — without firing on every message.
+`add --all` also installs a `UserPromptSubmit` hook (`skills-suggest.js`) that detects when you're asking to review code and suggests the relevant skill — without firing on every message.
 
 To activate it, add the hook config to your Claude Code settings:
 ```json
 {
   "UserPromptSubmit": [{
-    "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/booklib-suggest.js\"" }]
+    "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/skills-suggest.js\"" }]
   }]
 }
 ```
@@ -98,13 +98,13 @@ Cursor reads rules from `.cursor/rules/`. Use `--target=cursor` to install there
 
 ```bash
 # Install to Cursor only
-npx @booklib/skills add --profile=ts --target=cursor
+npx github:zzzhangjian/clean-code-skills add --profile=ts --target=cursor
 
 # Install to both Claude Code and Cursor
-npx @booklib/skills add --profile=ts --target=all
+npx github:zzzhangjian/clean-code-skills add --profile=ts --target=all
 
 # Single skill to Cursor
-npx @booklib/skills add effective-typescript --target=cursor
+npx github:zzzhangjian/clean-code-skills add effective-typescript --target=cursor
 ```
 
 Skills are written as `.cursor/rules/<skill-name>.md`. Cursor loads them in Agent mode. Agents are not applicable to Cursor (no native agent system).
@@ -129,10 +129,10 @@ Or install globally and reference by name — some Copilot extensions pick up `.
 Install into your project:
 
 ```bash
-npx @booklib/skills add --profile=ts
+npx github:zzzhangjian/clean-code-skills add --profile=ts
 ```
 
-Skills go to `.claude/skills/`. In Windsurf's Cascade mode, reference a skill by name or use `@booklib-reviewer` if agents are supported. The `skill-router` skill selects the right skill automatically when you describe your task.
+Skills go to `.claude/skills/`. In Windsurf's Cascade mode, reference a skill by name or use `@skills-reviewer` if agents are supported. The `skill-router` skill selects the right skill automatically when you describe your task.
 
 ---
 

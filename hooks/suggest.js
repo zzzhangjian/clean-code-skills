@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * booklib-suggest.js
- * Claude Code UserPromptSubmit hook — suggests a relevant @booklib/skills skill
+ * skills-suggest.js
+ * Claude Code UserPromptSubmit hook — suggests a relevant clean-code-skills skill
  * when the prompt contains a review intent AND a language/domain signal.
  *
- * Install: copy (or symlink) this file to ~/.claude/booklib-suggest.js
+ * Install: copy (or symlink) this file to ~/.claude/skills-suggest.js
  * Hook config (hooks.json):
- *   { "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/booklib-suggest.js\"" }] }] }
+ *   { "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "node \"$HOME/.claude/skills-suggest.js\"" }] }] }
  */
 
 "use strict";
@@ -26,8 +26,10 @@ const LANGUAGE_SIGNALS = {
   java: [".java", "java", "class ", "@override", "public static"],
   kotlin: [".kt", "kotlin", "fun ", "val ", "var ", "data class"],
   rust: [".rs", "rust", "fn ", "impl ", "struct ", "enum ", "let mut"],
-  ui_animation: [".css", ".scss", "animation", "transition", "@keyframes", "styled", "tailwind"],
-  ui: [".css", ".scss", "animation", "transition", "@keyframes", "styled", "tailwind"],
+  // Animation-specific only: generic UI signals (".css", "tailwind", …) belong
+  // to "ui" below, otherwise every UI review would be routed to animation.
+  ui_animation: ["animation", "@keyframes", "transition", "motion", "easing"],
+  ui: [".css", ".scss", "styled", "tailwind", "layout", "typography", "color palette"],
   data: ["pipeline", "etl", "dataframe", "schema", "migration", "replication"],
   architecture: ["microservice", "aggregate", "bounded context", "saga", "event sourcing"],
 };
@@ -60,10 +62,36 @@ function extractPrompt(raw) {
   return raw;
 }
 
-function hasReviewIntent(text) {
-  const lower = text.toLowerCase();
-  return REVIEW_KEYWORDS.some((kw) => lower.includes(kw));
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+
+/**
+ * Compiles a signal into a RegExp.
+ *
+ * Signals made of word characters get word boundaries on both sides, so "java"
+ * no longer matches "javascript" and "rust" no longer matches "frustrating".
+ * Code-shaped signals that start or end with punctuation or whitespace
+ * (".py", "async def", "await ") are matched literally, with a trailing
+ * boundary when they end in a word character so ".ts" does not match ".tsx".
+ */
+function signalMatcher(signal) {
+  const escaped = escapeRegExp(signal.toLowerCase());
+  const lead = /^[a-z0-9_]/.test(signal) ? "\\b" : "";
+  const trail = /[a-z0-9_]$/.test(signal) ? "\\b" : "";
+  return new RegExp(lead + escaped + trail, "i");
+}
+
+function matchesAny(text, signals) {
+  return signals.some((s) => signalMatcher(s).test(text));
+}
+
+// Review intent: allow verb inflections ("reviewing", "checks", "fixes") but
+// not compounds ("checklist", "prefix", "client").
+const REVIEW_INTENT = new RegExp(
+  "\\b(?:" + REVIEW_KEYWORDS.map(escapeRegExp).join("|") + ")(?:s|es|ed|ing)?\\b",
+  "i"
+);
 
 /**
  * Returns the most specific language key that matches, or null.
@@ -87,22 +115,21 @@ function detectLanguage(text) {
   ];
 
   for (const key of orderedKeys) {
-    const signals = LANGUAGE_SIGNALS[key];
     // For compound keys, require at least 2 signals to avoid false positives
     // (e.g. python_async needs both a python marker AND an async marker)
     if (key === "python_async") {
-      const hasPython = [".py", "python", "def ", "import "].some((s) => lower.includes(s));
-      const hasAsync = ["asyncio", "async def", "await "].some((s) => lower.includes(s));
+      const hasPython = matchesAny(lower, [".py", "python", "def ", "import "]);
+      const hasAsync = matchesAny(lower, ["asyncio", "async def", "await "]);
       if (hasPython && hasAsync) return key;
       continue;
     }
     if (key === "python_scraping") {
-      const hasPython = [".py", "python", "def ", "import "].some((s) => lower.includes(s));
-      const hasScraping = ["beautifulsoup", "scrapy", "web scraping", "requests.get"].some((s) => lower.includes(s));
+      const hasPython = matchesAny(lower, [".py", "python", "def ", "import "]);
+      const hasScraping = matchesAny(lower, ["beautifulsoup", "scrapy", "web scraping", "requests.get"]);
       if (hasPython && hasScraping) return key;
       continue;
     }
-    if (signals.some((s) => lower.includes(s.toLowerCase()))) {
+    if (matchesAny(lower, LANGUAGE_SIGNALS[key])) {
       return key;
     }
   }
@@ -131,14 +158,14 @@ function main() {
   const prompt = extractPrompt(raw);
   if (!prompt) process.exit(0);
 
-  if (!hasReviewIntent(prompt)) process.exit(0);
+  if (!REVIEW_INTENT.test(prompt)) process.exit(0);
 
   const langKey = detectLanguage(prompt);
 
   if (!langKey) {
     // Review intent but no specific language — suggest clean-code-reviewer
     process.stdout.write(
-      "💡 booklib: try /clean-code-reviewer — General clean code review principles\n"
+      "💡 skills: try /clean-code-reviewer — General clean code review principles\n"
     );
     process.exit(0);
   }
@@ -146,7 +173,7 @@ function main() {
   const match = SKILL_MAP[langKey];
   if (!match) process.exit(0);
 
-  process.stdout.write(`💡 booklib: try ${match.skill} — ${match.reason}\n`);
+  process.stdout.write(`💡 skills: try ${match.skill} — ${match.reason}\n`);
   process.exit(0);
 }
 

@@ -68,7 +68,7 @@ You are an expert in [domain] grounded in [Book Title] by [Author].
 `examples/before.md` — code or artifact that violates the book's principles.
 `examples/after.md` — the same thing improved by applying the skill.
 
-These power the `npx @booklib/skills demo <name>` command.
+These power the `npx github:zzzhangjian/clean-code-skills demo <name>` command.
 
 ### 4. Add evals
 
@@ -98,12 +98,15 @@ Aim for 3–5 evals per skill covering:
 ### 5. Run evals and commit results
 
 ```bash
-ANTHROPIC_API_KEY=your-key npx @booklib/skills eval <name>
+npx github:zzzhangjian/clean-code-skills eval <name>
+# Provider is auto-detected: ANTHROPIC_API_KEY, OPENAI_API_KEY, any
+# OpenAI-compatible endpoint (EVAL_API_KEY + EVAL_BASE_URL), the Claude Code
+# CLI, or Ollama. Use whichever you have — no provider is required.
 ```
 
-This runs each eval **with and without** the skill and writes `evals/results.json`. Commit this file — it is how CI and readers verify the skill actually works.
+This runs each eval **with and without** the skill and writes `evals/results.json`. Commit this file — it is how CI and readers verify the skill actually works. The provider and model used are recorded in `results.json` for provenance.
 
-**Quality thresholds** (calibrated to `claude-haiku-4-5` as judge):
+**Quality thresholds** (score gates only — use the same model to answer and judge, on whatever provider you have):
 
 | Metric | Minimum | Good | Excellent |
 |--------|---------|------|-----------|
@@ -113,7 +116,7 @@ This runs each eval **with and without** the skill and writes `evals/results.jso
 
 A high delta matters as much as a high pass rate — it proves the skill is doing real work, not just measuring what Claude already knows. A skill with 90% pass rate and 5pp delta is less valuable than one with 85% and 30pp delta.
 
-The 80% threshold is calibrated to the judge model's own noise floor. Consistently hitting 80%+ with haiku as judge means the skill reliably catches what it claims to catch.
+Absolute pass rates depend on the judge model's strength, so compare scores within one provider. The delta over baseline is the signal that travels across providers: it measures what the skill added, regardless of which model ran the eval.
 
 ### 6. Submit a PR
 
@@ -131,7 +134,7 @@ PR checklist:
 - [ ] SKILL.md is under 500 lines
 - [ ] `examples/before.md` and `examples/after.md` exist
 - [ ] `evals/evals.json` has at least 3 test cases
-- [ ] `evals/results.json` committed (run `npx @booklib/skills eval <name>`)
+- [ ] `evals/results.json` committed (run `npx github:zzzhangjian/clean-code-skills eval <name>`)
 - [ ] Pass rate ≥ 80% and delta ≥ 20pp in results.json
 - [ ] README.md skills table updated
 
@@ -241,7 +244,7 @@ When in doubt, use `sonnet`.
 |---------|----------|---------|
 | `<language>-reviewer` | `python-reviewer`, `jvm-reviewer`, `ts-reviewer` | Language-cluster agents combining all relevant skills for a language |
 | `<domain>-reviewer` | `architecture-reviewer`, `data-reviewer`, `ui-reviewer` | Domain-cluster agents cutting across languages |
-| Descriptive name | `booklib-reviewer` | Meta or router agents that don't fit a single language or domain |
+| Descriptive name | `skills-reviewer` | Meta or router agents that don't fit a single language or domain |
 
 ### 6. Installation
 
@@ -249,10 +252,10 @@ Agents install to `.claude/agents/` alongside skills:
 
 ```bash
 # Install one agent
-npx skills add booklib-ai/skills --agent=python-reviewer
+npx github:zzzhangjian/clean-code-skills add --agent=python-reviewer
 
 # Install everything (skills + agents)
-npx skills add booklib-ai/skills --all
+npx github:zzzhangjian/clean-code-skills add --all
 ```
 
 Once installed, Claude Code reads the agent's `description` field and auto-invokes it when a matching request arrives — no slash command needed.

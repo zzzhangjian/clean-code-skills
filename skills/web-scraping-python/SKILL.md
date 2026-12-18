@@ -48,7 +48,7 @@ Ask (or infer from context):
 
 ### Step 2 — Apply the Right Practices
 
-Read `references/practices-catalog.md` for the full chapter-by-chapter catalog. Quick decision guide:
+Read `references/api_reference.md` for the full chapter-by-chapter catalog. Quick decision guide:
 
 | Concern | Chapters to Apply |
 |---------|-------------------|
@@ -273,5 +273,5 @@ Each recommendation references the specific chapter/concept.
 - **Parse defensively** — HTML structure changes; always handle missing elements gracefully
 - **Test with saved pages** — Save HTML fixtures and test parsers offline; reduces requests and enables CI
 - **Clean data early** — Normalize strings, handle encoding, strip whitespace at extraction time
-- For deeper practice details, read `references/practices-catalog.md` before building scrapers.
+- For deeper practice details, read `references/api_reference.md` before building scrapers.
 - For review checklists, read `references/review-checklist.md` before reviewing scrapers.

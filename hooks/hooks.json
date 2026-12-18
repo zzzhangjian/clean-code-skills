@@ -4,7 +4,7 @@
       "hooks": [
         {
           "type": "command",
-          "command": "node \"$HOME/.claude/booklib-suggest.js\""
+          "command": "node \"$HOME/.claude/skills-suggest.js\""
         }
       ]
     }

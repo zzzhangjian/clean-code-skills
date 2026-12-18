@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Skills — Book-grounded AI agent skills</title>
   <meta name="description" content="22 AI agent skills grounded in canonical programming books. Give your AI coding assistant expert knowledge from Clean Code, Effective Java, DDD, and more."/>
-  <meta property="og:title" content="booklib-ai/skills"/>
+  <meta property="og:title" content="zzzhangjian/clean-code-skills"/>
   <meta property="og:description" content="Book-grounded AI agent skills for Claude Code, Cursor, Copilot, and Windsurf."/>
-  <meta property="og:image" content="https://booklib-ai.github.io/skills/og.png"/>
+  <meta property="og:image" content="https://zzzhangjian.github.io/clean-code-skills/og.png"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:image" content="https://booklib-ai.github.io/skills/og.png"/>
+  <meta name="twitter:image" content="https://zzzhangjian.github.io/clean-code-skills/og.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -417,19 +417,19 @@
 <div class="container">
   <section class="hero">
     <div class="hero-glow"></div>
-    <img class="logo" src="https://raw.githubusercontent.com/booklib-ai/skills/main/assets/logo.svg" alt="Logo"/>
+    <img class="logo" src="https://raw.githubusercontent.com/zzzhangjian/clean-code-skills/main/assets/logo.svg" alt="Logo"/>
     <h1>Skills</h1>
     <p>Context-aware AI agent skills grounded in canonical programming books. Packaged for Claude Code, Cursor, and Windsurf.</p>
     
     <div class="install-container">
-      <div class="install-code" id="main-cmd">npx @booklib/skills add --all --global</div>
+      <div class="install-code" id="main-cmd">npx github:zzzhangjian/clean-code-skills add --all --global</div>
       <button class="copy-button" onclick="copyText('main-cmd')">Copy</button>
     </div>
     
     <div style="margin-top: 32px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; opacity: 0.6;">
-      <img src="https://img.shields.io/npm/v/@booklib/skills.svg" alt="v"/>
-      <img src="https://img.shields.io/npm/dw/@booklib/skills.svg" alt="dw"/>
-      <img src="https://img.shields.io/github/stars/booklib-ai/skills?style=flat" alt="stars"/>
+      <img src="https://img.shields.io/npm/v/clean-code-skills.svg" alt="v"/>
+      <img src="https://img.shields.io/npm/dw/clean-code-skills.svg" alt="dw"/>
+      <img src="https://img.shields.io/github/stars/zzzhangjian/clean-code-skills?style=flat" alt="stars"/>
     </div>
   </section>
 
@@ -539,12 +539,11 @@
 <footer>
   <div class="container">
     <div class="footer-links">
-      <a href="https://github.com/booklib-ai/skills">GitHub</a>
-      <a href="https://github.com/booklib-ai/skills/blob/main/CONTRIBUTING.md">Contributing</a>
-      <a href="https://github.com/booklib-ai/skills/blob/main/AGENTS.md">Agent Setup</a>
-      <a href="https://www.npmjs.com/package/@booklib/skills">NPM</a>
+      <a href="https://github.com/zzzhangjian/clean-code-skills">GitHub</a>
+      <a href="https://github.com/zzzhangjian/clean-code-skills/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/zzzhangjian/clean-code-skills/blob/main/AGENTS.md">Agent Setup</a>
     </div>
-    <p>&copy; 2026 booklib-ai. MIT License.</p>
+    <p>&copy; 2026 zzzhangjian. MIT License.</p>
   </div>
 </footer>
 
@@ -566,7 +565,7 @@
     { name: "programming-with-rust",  book: "Programming with Rust",                author: "Donis Marshall",         isbn: "9780137889655", desc: "Ownership, borrowing, lifetimes, error handling, traits, concurrency.", profiles: ["rust"] },
     { name: "refactoring-ui",         book: "Refactoring UI",                       author: "Wathan & Schoger",       isbn: null,            desc: "Visual hierarchy, layout, typography, color, and spacing.", profiles: ["ui"] },
     { name: "rust-in-action",         book: "Rust in Action",                       author: "Tim McNamara",           isbn: "9781617294556", desc: "Systems programming — smart pointers, memory, networking, OS.", profiles: ["rust"] },
-    { name: "skill-router",           book: "Meta-skill",                           author: "booklib-ai",             isbn: null,            desc: "Automatically routes to the most relevant skill for any task.", profiles: ["core"] },
+    { name: "skill-router",           book: "Meta-skill",                           author: "zzzhangjian",             isbn: null,            desc: "Automatically routes to the most relevant skill for any task.", profiles: ["core"] },
     { name: "spring-boot-in-action",  book: "Spring Boot in Action",                author: "Craig Walls",            isbn: "9781617292545", desc: "Auto-configuration, starters, testing, Actuator, and deployment.", profiles: ["jvm"] },
     { name: "storytelling-with-data", book: "Storytelling with Data",               author: "Cole Nussbaumer Knaflic",isbn: "9781119002253", desc: "Effective visuals, decluttering, and narrative structure.", profiles: ["ui"] },
     { name: "system-design-interview",book: "System Design Interview",              author: "Alex Xu",                isbn: "9798664653403", desc: "Scaling, estimation, load balancing, caching, and sharding.", profiles: ["architecture"] },
@@ -575,7 +574,7 @@
   ];
 
   const AGENTS = [
-    { name: "booklib-reviewer",     model: "sonnet", desc: "Auto-routes to the best skill based on the code in scope. The default reviewer for any language." },
+    { name: "skills-reviewer",     model: "sonnet", desc: "Auto-routes to the best skill based on the code in scope. The default reviewer for any language." },
     { name: "python-reviewer",      model: "sonnet", desc: "Python: effective-python, using-asyncio-python, web-scraping-python." },
     { name: "ts-reviewer",          model: "sonnet", desc: "TypeScript / JavaScript: effective-typescript, clean-code-reviewer." },
     { name: "jvm-reviewer",         model: "sonnet", desc: "Java / Kotlin: effective-java, effective-kotlin, kotlin-in-action, spring-boot-in-action." },
@@ -672,7 +671,7 @@
         </div>
       `;
       card.onclick = () => {
-        const cmd = `npx @booklib/skills add ${skill.name} --global`;
+        const cmd = `npx github:zzzhangjian/clean-code-skills add ${skill.name} --global`;
         document.getElementById('main-cmd').textContent = cmd;
         
         // Ch 4 Attention: Focal highlighting

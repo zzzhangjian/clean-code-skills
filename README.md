@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" width="100" alt="booklib-ai skills"/>
+  <img src="assets/logo.svg" width="100" alt="clean-code-skills"/>
 </p>
 
-<h1 align="center">booklib-ai/skills</h1>
+<h1 align="center">zzzhangjian/clean-code-skills</h1>
 
 <p align="center">
   Book-grounded AI agent skills for Claude Code, Cursor, Copilot, and Windsurf.<br/>
@@ -14,12 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/v/@booklib/skills.svg" alt="npm version"/></a>
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/dw/@booklib/skills.svg" alt="downloads"/></a>
-  <a href="https://github.com/booklib-ai/skills/stargazers"><img src="https://img.shields.io/github/stars/booklib-ai/skills?style=flat" alt="stars"/></a>
+  <a href="https://github.com/zzzhangjian/clean-code-skills/stargazers"><img src="https://img.shields.io/github/stars/zzzhangjian/clean-code-skills?style=flat" alt="stars"/></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="license"/></a>
-  <a href="https://github.com/booklib-ai/skills/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/Actively%20Maintained-✓-brightgreen" alt="actively maintained"/></a>
-  <a href="https://github.com/booklib-ai/skills/actions"><img src="https://img.shields.io/github/actions/workflow/status/booklib-ai/skills/check.yml?branch=main" alt="CI/CD status"/></a>
+  <a href="https://github.com/zzzhangjian/clean-code-skills/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/Actively%20Maintained-✓-brightgreen" alt="actively maintained"/></a>
+  <a href="https://github.com/zzzhangjian/clean-code-skills/actions"><img src="https://img.shields.io/github/actions/workflow/status/zzzhangjian/clean-code-skills/check.yml?branch=main" alt="CI/CD status"/></a>
 </p>
 
 <p align="center">
@@ -34,13 +32,13 @@ Each skill packages the key practices from a specific programming book into stru
 
 ```bash
 # Install everything globally
-npx @booklib/skills add --all --global
+npx github:zzzhangjian/clean-code-skills add --all --global
 
 # Or install just what your stack needs
-npx @booklib/skills add --profile=ts --global       # TypeScript
-npx @booklib/skills add --profile=python --global   # Python
-npx @booklib/skills add --profile=rust --global     # Rust
-npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
+npx github:zzzhangjian/clean-code-skills add --profile=ts --global       # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=python --global   # Python
+npx github:zzzhangjian/clean-code-skills add --profile=rust --global     # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm --global      # Java / Kotlin
 ```
 
 ## Four tiers
@@ -55,15 +53,15 @@ npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
 **Profiles** bundle all four tiers by language or domain:
 
 ```bash
-npx @booklib/skills add --profile=python        # Python skills + commands + agent + rules
-npx @booklib/skills add --profile=ts            # TypeScript
-npx @booklib/skills add --profile=rust          # Rust
-npx @booklib/skills add --profile=jvm           # Java + Kotlin + Spring Boot
-npx @booklib/skills add --profile=architecture  # DDD + microservices + system design
-npx @booklib/skills add --profile=data          # Data pipelines + DDIA
-npx @booklib/skills add --profile=ui            # Refactoring UI + animations + data viz
-npx @booklib/skills add --profile=lean          # Lean Startup
-npx @booklib/skills add --profile=core          # Skill router + clean code — good default
+npx github:zzzhangjian/clean-code-skills add --profile=python        # Python skills + commands + agent + rules
+npx github:zzzhangjian/clean-code-skills add --profile=ts            # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=rust          # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm           # Java + Kotlin + Spring Boot
+npx github:zzzhangjian/clean-code-skills add --profile=architecture  # DDD + microservices + system design
+npx github:zzzhangjian/clean-code-skills add --profile=data          # Data pipelines + DDIA
+npx github:zzzhangjian/clean-code-skills add --profile=ui            # Refactoring UI + animations + data viz
+npx github:zzzhangjian/clean-code-skills add --profile=lean          # Lean Startup
+npx github:zzzhangjian/clean-code-skills add --profile=core          # Skill router + clean code — good default
 ```
 
 ---
@@ -80,7 +78,7 @@ npx @booklib/skills add --profile=core          # Skill router + clean code — 
 | [domain-driven-design](./skills/domain-driven-design/) | *Domain-Driven Design* | Eric Evans |
 | [effective-java](./skills/effective-java/) | *Effective Java* (3rd ed) | Joshua Bloch |
 | [effective-kotlin](./skills/effective-kotlin/) | *Effective Kotlin* (2nd ed) | Marcin Moskała |
-| [effective-python](./skills/effective-python/) | *Effective Python* (3rd ed) | Brett Slatkin |
+| [effective-python](./skills/effective-python/) | *Effective Python* (2nd ed) | Brett Slatkin |
 | [effective-typescript](./skills/effective-typescript/) | *Effective TypeScript* (2nd ed) | Dan Vanderkam |
 | [kotlin-in-action](./skills/kotlin-in-action/) | *Kotlin in Action* (2nd ed) | Elizarov & Isakova |
 | [lean-startup](./skills/lean-startup/) | *The Lean Startup* | Eric Ries |
@@ -88,7 +86,7 @@ npx @booklib/skills add --profile=core          # Skill router + clean code — 
 | [programming-with-rust](./skills/programming-with-rust/) | *Programming with Rust* | Donis Marshall |
 | [refactoring-ui](./skills/refactoring-ui/) | *Refactoring UI* | Wathan & Schoger |
 | [rust-in-action](./skills/rust-in-action/) | *Rust in Action* | Tim McNamara |
-| [skill-router](./skills/skill-router/) | Meta-skill — routes to the right skill automatically | booklib-ai |
+| [skill-router](./skills/skill-router/) | Meta-skill — routes to the right skill automatically | zzzhangjian |
 | [spring-boot-in-action](./skills/spring-boot-in-action/) | *Spring Boot in Action* | Craig Walls |
 | [storytelling-with-data](./skills/storytelling-with-data/) | *Storytelling with Data* | Cole Nussbaumer Knaflic |
 | [system-design-interview](./skills/system-design-interview/) | *System Design Interview* | Alex Xu |
@@ -103,7 +101,7 @@ Autonomous reviewers that apply multiple skills in a single pass. Invoke with `@
 
 | Agent | Model | Skills applied |
 |-------|-------|----------------|
-| `@booklib-reviewer` | sonnet | Auto-routes to the best skill — use this when unsure |
+| `@skills-reviewer` | sonnet | Auto-routes to the best skill — use this when unsure |
 | `@python-reviewer` | sonnet | effective-python · asyncio · web-scraping |
 | `@ts-reviewer` | sonnet | effective-typescript · clean-code-reviewer |
 | `@jvm-reviewer` | sonnet | effective-java · effective-kotlin · kotlin-in-action · spring-boot |
@@ -128,16 +126,16 @@ Always-on coding standards — installed to `.claude/rules/` and loaded every se
 | `rust` | Rust | *Programming with Rust* + *Rust in Action* — ownership, errors, idioms |
 
 ```bash
-npx @booklib/skills add --rules             # install all rules
-npx @booklib/skills add --rules=python      # install one language
-npx @booklib/skills add --hooks             # install the skill suggestion hook
+npx github:zzzhangjian/clean-code-skills add --rules             # install all rules
+npx github:zzzhangjian/clean-code-skills add --rules=python      # install one language
+npx github:zzzhangjian/clean-code-skills add --hooks             # install the skill suggestion hook
 ```
 
 ---
 
 ## Skill routing
 
-Not sure which skill to use? The `skill-router` meta-skill selects the best match automatically, and the `@booklib-reviewer` agent wraps it end-to-end:
+Not sure which skill to use? The `skill-router` meta-skill selects the best match automatically, and the `@skills-reviewer` agent wraps it end-to-end:
 
 ```
 User: "Review my order processing service"
@@ -153,9 +151,11 @@ User: "Review my order processing service"
 
 ## Quality
 
-Skills are evaluated with and without the skill active, using `claude-haiku-4-5` as model and judge. The delta over baseline is the key signal.
+Skills are evaluated with and without the skill active; the same model answers and judges. Evals auto-detect whatever provider you have — an Anthropic or OpenAI API key, any OpenAI-compatible endpoint, the Claude Code CLI, or Ollama — and `results.json` records which one produced the numbers. No provider is required; rerun on your own provider to compare scores on equal footing.
 
-**Thresholds:** pass rate ≥ 80% · delta ≥ 20pp · baseline < 70%
+**Score gates:** pass rate ≥ 80% · delta ≥ 20pp — `skills eval` exits non-zero below 80%, and Platinum in `skills check` requires both. A lower baseline means more headroom for the skill to add value.
+
+**Quality tiers:** `npx github:zzzhangjian/clean-code-skills check` grades every skill 🥉 Bronze → 🥈 Silver → 🥇 Gold → 💎 Platinum, and CI enforces Gold. Platinum adds the score gates above, on whatever provider the evals ran. Current status: **21 💎 Platinum · 1 🥇 Gold**.
 
 <!-- quality-table-start -->
 | Skill | Pass Rate | Baseline | Delta | Evals | Last Run |
@@ -184,19 +184,23 @@ Skills are evaluated with and without the skill active, using `claude-haiku-4-5`
 | web-scraping-python | 96% | 38% | +58pp | 3 | 2026-03-28 |
 <!-- quality-table-end -->
 
-Run evals: `ANTHROPIC_API_KEY=... npx @booklib/skills eval <name>`
+`storytelling-with-data` currently shows no measurable delta: the baseline model already satisfies every expectation, so its evals need harder prompts before the score means anything.
+
+Run evals: `npx github:zzzhangjian/clean-code-skills eval <name>` — provider auto-detected (API key, OpenAI-compatible endpoint, Claude Code CLI, or Ollama)
 
 ---
 
 ## Repo structure
 
 ```
-booklib-ai/skills/
-├── skills/      22 book-grounded skills (SKILL.md + examples + evals)
+zzzhangjian/clean-code-skills/
+├── skills/      22 book-grounded skills (SKILL.md + examples + references + evals)
 ├── agents/      8 autonomous reviewer agents
 ├── commands/    22 slash commands, one per skill
 ├── rules/       6 always-on language standards
-├── hooks/       Claude Code UserPromptSubmit hook
+├── hooks/       Claude Code UserPromptSubmit suggestion hook
+├── benchmark/   skill-router vs. plain-review comparison
+├── docs/        GitHub Pages landing page
 └── bin/         CLI (skills.js)
 ```
 
@@ -216,24 +220,22 @@ booklib-ai/skills/
 
 - **Book-grounded** — Every skill extracts practices from a canonical programming book (not generic advice)
 - **Evaluated** — Skills are tested with quantitative evals (pass rate, delta over baseline)
-- **Platinum quality** — All skills pass 13-point quality checklist
+- **Quality-checked** — Every skill passes the 16-point Bronze→Gold checklist in CI; Platinum adds eval score gates (pass ≥ 80%, delta ≥ 20pp) that any provider can satisfy
 - **Source accessible** — Full skill source visible; nothing hidden
 
 ### How We Stay Trustworthy
 
 | Component | What we do |
 |-----------|-----------|
-| **Releases** | Tag every version; publish to npm with checksums |
+| **Releases** | Tag every version; GitHub Releases with auto-generated notes |
 | **Documentation** | Keep CHANGELOG.md, README, and examples current |
 | **Security** | Private vulnerability reporting; 48-hour response SLA |
 | **Community** | Respond to issues and PRs in good faith |
 | **Dependencies** | Minimal; CLI has zero dependencies |
 
-### Latest Release
+### Releases
 
-[**v1.10.0**](https://github.com/booklib-ai/skills/releases/tag/v1.10.0) — 2026-03-28
-
-See [CHANGELOG.md](./CHANGELOG.md) for full version history and [GitHub Releases](https://github.com/booklib-ai/skills/releases) for detailed release notes.
+This fork starts from upstream **v1.10.0** (2026-03-28). New versions will be tagged here — see [Releases](https://github.com/zzzhangjian/clean-code-skills/releases), with full lineage in [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 
@@ -248,30 +250,20 @@ cp -r skills/clean-code-reviewer skills/your-book-name
 # 2. Edit SKILL.md, examples/before.md, examples/after.md, evals/evals.json
 
 # 3. Validate
-npx @booklib/skills check your-book-name
+npx github:zzzhangjian/clean-code-skills check your-book-name
 ```
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full guide including how to add agents.
 
-**Open requests** (tagged `good first issue`): [The Pragmatic Programmer](https://github.com/booklib-ai/skills/issues/2) · [Clean Architecture](https://github.com/booklib-ai/skills/issues/3) · [A Philosophy of Software Design](https://github.com/booklib-ai/skills/issues/4) · [Accelerate](https://github.com/booklib-ai/skills/issues/8) · [more →](https://github.com/booklib-ai/skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+**Open requests** (tracked upstream, tagged `good first issue`): [The Pragmatic Programmer](https://github.com/booklib-ai/skills/issues/2) · [Clean Architecture](https://github.com/booklib-ai/skills/issues/3) · [A Philosophy of Software Design](https://github.com/booklib-ai/skills/issues/4) · [Accelerate](https://github.com/booklib-ai/skills/issues/8) · [more →](https://github.com/booklib-ai/skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 ---
 
-## Prior Art & History
+## Credits & History
 
-This project is the **original open-source implementation** of the books → AI agent skills concept.
+This project is a fork of [booklib-ai/skills](https://github.com/booklib-ai/skills) — the original open-source implementation of the books → AI agent skills concept. Upstream first published `@booklib/skills` v1.0.0 in February 2026 and grew it to 22 skills, 8 agents, profiles, and rules by v1.10.0 (March 2026).
 
-| Milestone | Date |
-|-----------|------|
-| First commit (`clean-code-reviewer` skill) | **February 11, 2026** |
-| First npm publish (`@booklib/skills` v1.0.0) | **February 17, 2026** |
-| First public article on dev.to | **February 2026** |
-| LobeHub marketplace listing | **February 2026** |
-| v1.10.0 — 22 skills, 8 agents, profiles, rules | **March 28, 2026** |
-
-The concept, format, and CLI were developed independently and released under MIT before any known competing project existed. The full commit history is public and timestamped at [github.com/booklib-ai/skills](https://github.com/booklib-ai/skills).
-
-Related namespace repos (all redirect here): [booklib-ai/book2skills](https://github.com/booklib-ai/book2skills) · [booklib-ai/pdf2skills](https://github.com/booklib-ai/pdf2skills) · [booklib-ai/book-skills](https://github.com/booklib-ai/book-skills)
+All credit for the concept, the skill format, the CLI, and the original skill content goes to the upstream authors. This fork continues that work under the same MIT license; full lineage in [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 

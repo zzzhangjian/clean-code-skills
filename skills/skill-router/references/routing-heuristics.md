@@ -11,8 +11,10 @@ Decision rules for the skill-router. Apply these in order.
 | Python (general) | `effective-python` | If async → `using-asyncio-python`; if scraping → `web-scraping-python` |
 | Python (async/concurrent) | `using-asyncio-python` | Always wins over effective-python for async topics |
 | Python (web scraping) | `web-scraping-python` | Always wins for scraping topics |
-| Java | `effective-java` | If code quality focus → `clean-code-reviewer` |
+| Java | `effective-java` | If Spring Boot framework code → `spring-boot-in-action`; if code quality focus → `clean-code-reviewer` |
 | Kotlin | `effective-kotlin` | If learning Kotlin → `kotlin-in-action` |
+| TypeScript | `effective-typescript` | If code quality focus → `clean-code-reviewer` |
+| Rust (general) | `programming-with-rust` | If systems-level (memory, bytes, file formats, network protocols, OS) → `rust-in-action` |
 | Any language (code quality) | `clean-code-reviewer` | Language-agnostic; always applicable for readability |
 | CSS/HTML/Frontend | `refactoring-ui` | If animation → `animation-at-work` |
 | Any (visualization) | `storytelling-with-data` | Must have a visual component |
@@ -59,6 +61,16 @@ Decision rules for the skill-router. Apply these in order.
 - **Any async/concurrent Python** → `using-asyncio-python` (always wins)
 - **Non-async Python** → `effective-python`
 
+### effective-java vs spring-boot-in-action
+- **Framework concerns (auto-configuration, starters, properties/profiles, Spring Security, MockMvc, Actuator, deployment)** → `spring-boot-in-action`
+- **Language-level idioms (generics, enums, builders, lambdas, serialization)** → `effective-java`
+- **Spring Boot application with both kinds of concerns** → primary: `spring-boot-in-action`, secondary: `effective-java`
+
+### programming-with-rust vs rust-in-action
+- **Systems-level work (memory, bytes/endianness, smart pointers, raw pointers, file formats, TCP/HTTP, OS)** → `rust-in-action`
+- **Idiomatic language use, ownership/borrowing/lifetimes, traits, general review** → `programming-with-rust`
+- **Ambiguous** → primary: `programming-with-rust`; mention `rust-in-action` only if the task touches low-level memory or binary data
+
 ## Work Type Rules
 
 | Work Type | Routing Preference |
@@ -79,7 +91,11 @@ Never route to these skills if:
 | `microservices-patterns` | Single service, no decomposition intent |
 | `lean-startup` | Pure technical code — this is a strategy skill only |
 | `effective-java` | Code is not Java |
+| `spring-boot-in-action` | Code is not Spring Boot |
 | `effective-kotlin` | Code is not Kotlin |
+| `effective-typescript` | Code is not TypeScript |
+| `programming-with-rust` | Code is not Rust |
+| `rust-in-action` | Code is not Rust, or no systems-level component |
 | `effective-python` | Code is not Python |
 | `using-asyncio-python` | Code is not async Python |
 | `web-scraping-python` | Not web scraping |

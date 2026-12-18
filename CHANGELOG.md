@@ -52,7 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.7.0] - 2026-02-24
 
 ### Added
-- **Agents system** — `@booklib-reviewer`, `@python-reviewer`, `@ts-reviewer` for autonomous code review
+- **Agents system** — `@skills-reviewer`, `@python-reviewer`, `@ts-reviewer` for autonomous code review
 - **Skill-router meta-skill** — Auto-routing to best skill based on context
 - **GitHub Actions workflows** — Automated testing and release pipeline
 - **Skill evaluation framework** — `evals.json` test cases for quality assurance
@@ -139,7 +139,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Release Notes
 
-For detailed release notes, see [GitHub Releases](https://github.com/booklib-ai/skills/releases).
+For detailed release notes, see [GitHub Releases](https://github.com/zzzhangjian/clean-code-skills/releases).
 
 ## Versioning Policy
 

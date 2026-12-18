@@ -1,6 +1,6 @@
 # API Reference: Skill Quick-Lookup
 
-Quick-lookup table for all 17 skills.
+Quick-lookup table for all 22 skills.
 
 | Skill | Domain | Works Well With | Conflicts With |
 |-------|--------|-----------------|----------------|
@@ -13,11 +13,15 @@ Quick-lookup table for all 17 skills.
 | `effective-java` | Java idioms and best practices | `clean-code-reviewer`, `design-patterns` | `clean-code-reviewer` (Java-specific vs general) |
 | `effective-kotlin` | Kotlin best practices | `kotlin-in-action`, `clean-code-reviewer` | `kotlin-in-action` |
 | `effective-python` | Python idioms and best practices | `clean-code-reviewer`, `using-asyncio-python` | `using-asyncio-python` (async topics) |
+| `effective-typescript` | TypeScript type system, type design, migration | `clean-code-reviewer`, `design-patterns` | `clean-code-reviewer` (TS-specific vs general) |
 | `kotlin-in-action` | Kotlin language features | `effective-kotlin` | `effective-kotlin` |
 | `lean-startup` | Startup strategy, MVP, pivots | None (strategy only) | All technical skills |
 | `microservices-patterns` | Service decomposition, sagas, CQRS | `domain-driven-design`, `system-design-interview` | `domain-driven-design` (service vs model) |
+| `programming-with-rust` | Rust idioms, ownership, traits, concurrency | `clean-code-reviewer`, `design-patterns` | `rust-in-action` (idioms vs systems-level) |
 | `refactoring-ui` | UI design, visual hierarchy | `animation-at-work` | None |
+| `rust-in-action` | Rust systems programming: memory, bytes, I/O, networking | `programming-with-rust` | `programming-with-rust` (systems-level vs idioms) |
 | `skill-router` | Skill selection and routing | All skills | None |
+| `spring-boot-in-action` | Spring Boot: auto-configuration, config, security, testing, Actuator | `effective-java` | `effective-java` (framework vs language) |
 | `storytelling-with-data` | Data visualization, charts | `data-pipelines` | None |
 | `system-design-interview` | System scalability, high-level design | `microservices-patterns`, `data-intensive-patterns` | `data-intensive-patterns` (altitude) |
 | `using-asyncio-python` | Python asyncio, concurrency | `effective-python` | `effective-python` (async topics) |

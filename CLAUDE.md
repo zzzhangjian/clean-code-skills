@@ -1,11 +1,11 @@
-# booklib-ai/skills
+# zzzhangjian/clean-code-skills
 
 22 AI agent skills grounded in canonical programming books. Each skill packages expert practices from a specific book into reusable instructions that Claude and other AI agents can apply to code generation, code review, and design decisions.
 
 ## Quick Install
 
 ```bash
-npx skills add booklib-ai/skills --all -g
+npx github:zzzhangjian/clean-code-skills add --all -g
 ```
 
 ## Available Skills
@@ -49,10 +49,10 @@ skills/
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to add a new skill. Each skill must pass Bronze quality checks at minimum:
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to add a new skill. Each skill must pass Bronze quality checks at minimum (CI enforces Gold):
 
 ```bash
-npx @booklib/skills check <skill-name>
+npx github:zzzhangjian/clean-code-skills check <skill-name>
 ```
 
-All 22 existing skills are at Platinum (13/13 checks).
+All 22 existing skills pass every Bronze→Gold check, and 21 of 22 also meet the Platinum eval gates — `storytelling-with-data` stays Gold because its baseline is 100% (delta +0pp). Evals auto-detect whatever provider the caller has — an Anthropic or OpenAI API key, an OpenAI-compatible endpoint, the Claude Code CLI, or Ollama — and `results.json` records which one produced the numbers. No provider is required or preferred.

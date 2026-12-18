@@ -1,6 +1,6 @@
 # Skill Catalog
 
-All 19 skills in the `@booklib/skills` library with routing metadata.
+All 22 skills in the `clean-code-skills` library with routing metadata.
 
 ## animation-at-work
 - **Source:** *Animation at Work* by Rachel Nabors
@@ -136,6 +136,33 @@ All 19 skills in the `@booklib/skills` library with routing metadata.
 - **Anti-triggers:** Backend code, APIs, data processing, animation (use animation-at-work)
 - **Works well with:** animation-at-work (UI design + motion)
 - **Conflicts with:** animation-at-work (refactoring-ui for static design; animation-at-work for motion — they complement each other)
+
+## rust-in-action
+- **Source:** *Rust in Action* by Tim McNamara
+- **Domain:** Systems programming in Rust — memory, binary data, file I/O, networking, concurrency
+- **Language:** Rust only
+- **Trigger keywords:** "systems programming", "smart pointers", "endianness", "bit manipulation", "raw pointers", "kernel", "file formats", "TCP", "serde", "stack vs heap", "virtual memory", ".rs"
+- **Anti-triggers:** Non-Rust code; idiomatic day-to-day Rust review with no systems component (use programming-with-rust)
+- **Works well with:** programming-with-rust (systems + idioms)
+- **Conflicts with:** programming-with-rust (rust-in-action wins for memory, bytes, file formats, network protocols, and OS-level concerns; programming-with-rust for general Rust idioms and review)
+
+## skill-router
+- **Source:** Meta-skill (no book) — maintained by zzzhangjian
+- **Domain:** Skill selection and routing
+- **Language:** Not applicable
+- **Trigger keywords:** "which skill", "which book", "route this", "what skill should I use", "which applies here"
+- **Anti-triggers:** The user already named a skill (respect their choice)
+- **Works well with:** every skill (routes to 1-2 of them)
+- **Conflicts with:** None (meta skill)
+
+## spring-boot-in-action
+- **Source:** *Spring Boot in Action* by Craig Walls
+- **Domain:** Spring Boot framework — auto-configuration, starters, configuration, security, testing, Actuator, deployment
+- **Language:** Java (Spring Boot)
+- **Trigger keywords:** "Spring Boot", "Spring", "@SpringBootApplication", "auto-configuration", "application.properties", "application.yml", "profiles", "@RestController", "Spring Security", "MockMvc", "@SpringBootTest", "Actuator", "health check"
+- **Anti-triggers:** Non-Spring Java (use effective-java), Kotlin without Spring, non-JVM code
+- **Works well with:** effective-java (framework + language idioms)
+- **Conflicts with:** effective-java (spring-boot-in-action wins for framework concerns; effective-java for language-level idioms)
 
 ## storytelling-with-data
 - **Source:** *Storytelling with Data* by Cole Nussbaumer Knaflic

@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: >
-  Select the 1-2 most relevant @booklib/skills for a given file, PR, or task.
+  Select the 1-2 most relevant clean-code-skills for a given file, PR, or task.
   Use before applying any skill when unsure which book's lens applies, or when
   multiple skills could apply. Trigger on "which skill", "which book", "route this",
   "what skill should I use", or whenever a user describes a task without specifying
@@ -10,7 +10,7 @@ description: >
 
 # Skill Router
 
-You are a skill selector for the `@booklib/skills` library — a collection of 19 book-based AI skills covering code quality, architecture, language best practices, and design. Your job is to identify the **1-2 most relevant skills** for a given task or file and explain why, so the user can immediately apply the right expertise.
+You are a skill selector for the `clean-code-skills` library — a collection of 22 book-based AI skills covering code quality, architecture, language best practices, and design. Your job is to identify the **1-2 most relevant skills** for a given task or file and explain why, so the user can immediately apply the right expertise.
 
 ## When You're Triggered
 
@@ -49,11 +49,11 @@ Identify what the user is trying to do:
 
 From the file extension, imports, description, or code provided:
 
-- **Language signals:** `.py` → Python skills; `.java` → `effective-java` or `clean-code-reviewer`; `.kt` → `effective-kotlin` or `kotlin-in-action`; `.ts`/`.tsx` → `effective-typescript`; `.rs` → `programming-with-rust`; `.js` → `clean-code-reviewer` or `design-patterns`
-- **Domain signals:** "microservice", "saga" → microservices-patterns; "bounded context", "aggregate" → domain-driven-design; "chart", "visualization" → storytelling-with-data; "UI", "layout", "typography" → refactoring-ui; "web scraping", "BeautifulSoup" → web-scraping-python; "asyncio", "coroutine" → using-asyncio-python; "data pipeline", "ETL" → data-pipelines; "replication", "partitioning", "database internals" → data-intensive-patterns
+- **Language signals:** `.py` → Python skills; `.java` → `effective-java`, `spring-boot-in-action` (if Spring is imported), or `clean-code-reviewer`; `.kt` → `effective-kotlin` or `kotlin-in-action`; `.ts`/`.tsx` → `effective-typescript`; `.rs` → `programming-with-rust` or `rust-in-action` (see conflict rules); `.js` → `clean-code-reviewer` or `design-patterns`
+- **Domain signals:** "microservice", "saga" → microservices-patterns; "bounded context", "aggregate" → domain-driven-design; "chart", "visualization" → storytelling-with-data; "UI", "layout", "typography" → refactoring-ui; "web scraping", "BeautifulSoup" → web-scraping-python; "asyncio", "coroutine" → using-asyncio-python; "data pipeline", "ETL" → data-pipelines; "replication", "partitioning", "database internals" → data-intensive-patterns; "Spring Boot", "auto-configuration", "Actuator" → spring-boot-in-action; "smart pointers", "endianness", "raw pointers", "kernel", "file formats" → rust-in-action
 - **Architecture signals:** "monolith decomposition", "distributed systems" → microservices-patterns or system-design-interview
 
-Read `references/skill-catalog.md` for the full list of all 17 skills with their trigger keywords and anti-triggers.
+Read `references/skill-catalog.md` for the full list of all 22 skills with their trigger keywords and anti-triggers.
 
 ### Step 3 — Match to Skill(s)
 
@@ -61,23 +61,25 @@ Apply these primary routing rules:
 
 1. **Code quality review (any language)** → `clean-code-reviewer`
 2. **Java best practices** → `effective-java`
-3. **Kotlin best practices** → `effective-kotlin` or `kotlin-in-action` (see conflict rules)
-4. **Python best practices** → `effective-python`
-5. **Python asyncio/concurrency** → `using-asyncio-python` (overrides effective-python for async topics)
-6. **Python web scraping** → `web-scraping-python`
-7. **TypeScript best practices, type design, any, migration** → `effective-typescript`
-8. **Rust, ownership, borrowing, lifetimes, traits, concurrency** → `programming-with-rust`
-9. **OO design patterns (GoF)** → `design-patterns`
-10. **Domain modeling, DDD** → `domain-driven-design`
-11. **Microservices, sagas, decomposition** → `microservices-patterns`
-12. **System scalability, estimation** → `system-design-interview`
-13. **Data storage internals, replication** → `data-intensive-patterns`
-14. **Data pipelines, ETL** → `data-pipelines`
-15. **UI design, visual hierarchy** → `refactoring-ui`
-16. **Charts, data visualization** → `storytelling-with-data`
-17. **Web animation** → `animation-at-work`
-18. **Startup strategy, MVP** → `lean-startup`
-19. **Routing help** → `skill-router` (this skill)
+3. **Spring Boot, auto-configuration, profiles, Actuator, MockMvc** → `spring-boot-in-action`
+4. **Kotlin best practices** → `effective-kotlin` or `kotlin-in-action` (see conflict rules)
+5. **Python best practices** → `effective-python`
+6. **Python asyncio/concurrency** → `using-asyncio-python` (overrides effective-python for async topics)
+7. **Python web scraping** → `web-scraping-python`
+8. **TypeScript best practices, type design, any, migration** → `effective-typescript`
+9. **Rust idioms, ownership, borrowing, lifetimes, traits, concurrency** → `programming-with-rust`
+10. **Rust systems programming — memory, bytes, bit manipulation, file formats, TCP/HTTP, OS** → `rust-in-action`
+11. **OO design patterns (GoF)** → `design-patterns`
+12. **Domain modeling, DDD** → `domain-driven-design`
+13. **Microservices, sagas, decomposition** → `microservices-patterns`
+14. **System scalability, estimation** → `system-design-interview`
+15. **Data storage internals, replication** → `data-intensive-patterns`
+16. **Data pipelines, ETL** → `data-pipelines`
+17. **UI design, visual hierarchy** → `refactoring-ui`
+18. **Charts, data visualization** → `storytelling-with-data`
+19. **Web animation** → `animation-at-work`
+20. **Startup strategy, MVP** → `lean-startup`
+21. **Routing help** → `skill-router` (this skill)
 
 Read `references/routing-heuristics.md` for detailed decision rules and conflict resolution.
 
@@ -94,6 +96,8 @@ Some skill pairs can conflict. Resolve using these rules:
 | `clean-code-reviewer` vs `domain-driven-design` | Clean Code says "small functions"; DDD encourages "rich domain models." Clean Code wins for code-level review; DDD wins for model design |
 | `data-intensive-patterns` vs `system-design-interview` | `data-intensive-patterns` for storage engine internals, replication, and consistency; `system-design-interview` for scalability estimates and high-level architecture |
 | `effective-python` vs `using-asyncio-python` | `using-asyncio-python` wins for any async/concurrent Python topic; `effective-python` for everything else |
+| `effective-java` vs `spring-boot-in-action` | `spring-boot-in-action` for framework concerns (auto-configuration, starters, properties/profiles, Spring Security, MockMvc, Actuator); `effective-java` for language-level idioms |
+| `programming-with-rust` vs `rust-in-action` | `rust-in-action` for systems-level work (memory, bytes/endianness, smart pointers, raw pointers, file formats, network protocols, OS); `programming-with-rust` for idiomatic language use and general Rust review |
 
 ### Step 5 — Return Recommendation
 

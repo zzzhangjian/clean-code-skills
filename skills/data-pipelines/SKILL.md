@@ -46,7 +46,7 @@ Ask (or infer from context):
 
 ### Step 2 — Apply the Right Practices
 
-Read `references/practices-catalog.md` for the full chapter-by-chapter catalog. Quick decision guide by concern:
+Read `references/api_reference.md` for the full chapter-by-chapter catalog. Quick decision guide by concern:
 
 | Concern | Chapters to Apply |
 |---------|-------------------|
@@ -252,5 +252,5 @@ If no significant issues exist, say so — a short list of minor suggestions is 
 - **Validate at boundaries** — Check data quality at ingestion, after transformation, and before serving
 - **Orchestrate with DAGs** — Use Airflow or similar tools for dependency management, retries, and scheduling
 - **Monitor proactively** — Don't wait for users to report stale data; alert on freshness, completeness, and accuracy
-- For deeper practice details, read `references/practices-catalog.md` before building pipelines.
+- For deeper practice details, read `references/api_reference.md` before building pipelines.
 - For review checklists, read `references/review-checklist.md` before reviewing pipelines.

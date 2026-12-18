@@ -1,6 +1,6 @@
 {
-  "name": "@booklib/skills",
-  "version": "1.10.0",
+  "name": "clean-code-skills",
+  "version": "1.11.0",
   "description": "Book knowledge distilled into structured AI skills for Claude Code and other AI assistants",
   "bin": {
     "skills": "bin/skills.js"
@@ -13,10 +13,10 @@
     "agent-skills"
   ],
   "license": "MIT",
-  "homepage": "https://booklib-ai.github.io/skills/",
+  "homepage": "https://zzzhangjian.github.io/clean-code-skills/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/booklib-ai/skills.git"
+    "url": "git+https://github.com/zzzhangjian/clean-code-skills.git"
   },
   "engines": {
     "node": ">=16"

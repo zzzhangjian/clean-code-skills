@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" width="100" alt="booklib-ai skills"/>
+  <img src="assets/logo.svg" width="100" alt="zzzhangjian skills"/>
 </p>
 
-<h1 align="center">booklib-ai/skills</h1>
+<h1 align="center">zzzhangjian/clean-code-skills</h1>
 
 <p align="center">
   基于经典编程书籍的 AI 代理技能 — 适用于 Claude Code、Cursor、Copilot 和 Windsurf。<br/>
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/v/@booklib/skills.svg" alt="npm 版本"/></a>
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/dw/@booklib/skills.svg" alt="下载量"/></a>
-  <a href="https://github.com/booklib-ai/skills/stargazers"><img src="https://img.shields.io/github/stars/booklib-ai/skills?style=flat" alt="Star 数"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/v/clean-code-skills.svg" alt="npm 版本"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/dw/clean-code-skills.svg" alt="下载量"/></a>
+  <a href="https://github.com/zzzhangjian/clean-code-skills/stargazers"><img src="https://img.shields.io/github/stars/zzzhangjian/clean-code-skills?style=flat" alt="Star 数"/></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="许可证"/></a>
 </p>
 
@@ -32,13 +32,13 @@
 
 ```bash
 # 全局安装所有内容
-npx @booklib/skills add --all --global
+npx github:zzzhangjian/clean-code-skills add --all --global
 
 # 或只安装适合你技术栈的内容
-npx @booklib/skills add --profile=ts --global       # TypeScript
-npx @booklib/skills add --profile=python --global   # Python
-npx @booklib/skills add --profile=rust --global     # Rust
-npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
+npx github:zzzhangjian/clean-code-skills add --profile=ts --global       # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=python --global   # Python
+npx github:zzzhangjian/clean-code-skills add --profile=rust --global     # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm --global      # Java / Kotlin
 ```
 
 ## 四个层级
@@ -53,15 +53,15 @@ npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
 **配置文件**按语言或领域捆绑以上所有层级：
 
 ```bash
-npx @booklib/skills add --profile=python        # Python 技能 + 命令 + 代理 + 规则
-npx @booklib/skills add --profile=ts            # TypeScript
-npx @booklib/skills add --profile=rust          # Rust
-npx @booklib/skills add --profile=jvm           # Java + Kotlin + Spring Boot
-npx @booklib/skills add --profile=architecture  # DDD + 微服务 + 系统设计
-npx @booklib/skills add --profile=data          # 数据管道 + DDIA
-npx @booklib/skills add --profile=ui            # Refactoring UI + 动画 + 数据可视化
-npx @booklib/skills add --profile=lean          # 精益创业
-npx @booklib/skills add --profile=core          # 技能路由器 + 代码整洁 — 推荐默认值
+npx github:zzzhangjian/clean-code-skills add --profile=python        # Python 技能 + 命令 + 代理 + 规则
+npx github:zzzhangjian/clean-code-skills add --profile=ts            # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=rust          # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm           # Java + Kotlin + Spring Boot
+npx github:zzzhangjian/clean-code-skills add --profile=architecture  # DDD + 微服务 + 系统设计
+npx github:zzzhangjian/clean-code-skills add --profile=data          # 数据管道 + DDIA
+npx github:zzzhangjian/clean-code-skills add --profile=ui            # Refactoring UI + 动画 + 数据可视化
+npx github:zzzhangjian/clean-code-skills add --profile=lean          # 精益创业
+npx github:zzzhangjian/clean-code-skills add --profile=core          # 技能路由器 + 代码整洁 — 推荐默认值
 ```
 
 ---
@@ -86,7 +86,7 @@ npx @booklib/skills add --profile=core          # 技能路由器 + 代码整洁
 | [programming-with-rust](./skills/programming-with-rust/) | *Programming with Rust* | Donis Marshall |
 | [refactoring-ui](./skills/refactoring-ui/) | *Refactoring UI* | Wathan & Schoger |
 | [rust-in-action](./skills/rust-in-action/) | *Rust in Action* | Tim McNamara |
-| [skill-router](./skills/skill-router/) | 元技能 — 自动路由到最合适的技能 | booklib-ai |
+| [skill-router](./skills/skill-router/) | 元技能 — 自动路由到最合适的技能 | zzzhangjian |
 | [spring-boot-in-action](./skills/spring-boot-in-action/) | *Spring Boot in Action* | Craig Walls |
 | [storytelling-with-data](./skills/storytelling-with-data/) | *Storytelling with Data（用数据讲故事）* | Cole Nussbaumer Knaflic |
 | [system-design-interview](./skills/system-design-interview/) | *System Design Interview（系统设计面试）* | Alex Xu |
@@ -101,7 +101,7 @@ npx @booklib/skills add --profile=core          # 技能路由器 + 代码整洁
 
 | 代理 | 模型 | 应用的技能 |
 |------|------|-----------|
-| `@booklib-reviewer` | sonnet | 自动路由到最佳技能 — 不确定时使用此代理 |
+| `@skills-reviewer` | sonnet | 自动路由到最佳技能 — 不确定时使用此代理 |
 | `@python-reviewer` | sonnet | effective-python · asyncio · web-scraping |
 | `@ts-reviewer` | sonnet | effective-typescript · clean-code-reviewer |
 | `@jvm-reviewer` | sonnet | effective-java · effective-kotlin · kotlin-in-action · spring-boot |
@@ -126,16 +126,16 @@ npx @booklib/skills add --profile=core          # 技能路由器 + 代码整洁
 | `rust` | Rust | *Programming with Rust* + *Rust in Action* — 所有权、错误、惯用模式 |
 
 ```bash
-npx @booklib/skills add --rules             # 安装所有规则
-npx @booklib/skills add --rules=python      # 安装单个语言的规则
-npx @booklib/skills add --hooks             # 安装技能建议钩子
+npx github:zzzhangjian/clean-code-skills add --rules             # 安装所有规则
+npx github:zzzhangjian/clean-code-skills add --rules=python      # 安装单个语言的规则
+npx github:zzzhangjian/clean-code-skills add --hooks             # 安装技能建议钩子
 ```
 
 ---
 
 ## 技能路由
 
-不确定用哪个技能？`skill-router` 元技能会自动选择最佳匹配，而 `@booklib-reviewer` 代理则端到端地封装了整个流程：
+不确定用哪个技能？`skill-router` 元技能会自动选择最佳匹配，而 `@skills-reviewer` 代理则端到端地封装了整个流程：
 
 ```
 用户："Review my order processing service"
@@ -151,18 +151,18 @@ npx @booklib/skills add --hooks             # 安装技能建议钩子
 
 ## 质量评估
 
-每个技能都在启用和不启用的情况下分别运行评估，使用 `claude-haiku-4-5` 作为模型和评判者。与基线的差值（delta）是关键指标。
+每个技能都在启用和不启用的情况下分别运行评估，由同一个模型作答并担任评判。评测会自动探测你可用的 provider（Anthropic/OpenAI API key、OpenAI 兼容端点、Claude Code CLI 或 Ollama），用哪一家完全自主，所用 provider 会记录在 `results.json` 中。仓库中提交的结果由 Claude Code CLI 生成；如需在自己的 provider 上对比分数，直接重跑即可。
 
-**阈值：** 通过率 ≥ 80% · delta ≥ 20pp · 基线 < 70%
+**阈值（由 `skills check` 强制执行）：** 通过率 ≥ 80% · delta ≥ 20pp。基线越低，技能可提升的空间越大。
 
-运行评估：`ANTHROPIC_API_KEY=... npx @booklib/skills eval <技能名>`
+运行评估：`npx github:zzzhangjian/clean-code-skills eval <技能名>`（provider 自动探测：API key、OpenAI 兼容端点、Claude Code CLI 或 Ollama）
 
 ---
 
 ## 仓库结构
 
 ```
-booklib-ai/skills/
+zzzhangjian/clean-code-skills/
 ├── skills/      22 个基于书籍的技能（SKILL.md + 示例 + 评估）
 ├── agents/      8 个自主审查代理
 ├── commands/    22 个斜杠命令，每个技能一个
@@ -184,12 +184,12 @@ cp -r skills/clean-code-reviewer skills/your-book-name
 # 2. 编辑 SKILL.md、examples/before.md、examples/after.md、evals/evals.json
 
 # 3. 验证
-npx @booklib/skills check your-book-name
+npx github:zzzhangjian/clean-code-skills check your-book-name
 ```
 
 完整指南请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md)，包括如何添加代理。
 
-**待认领的书籍**（标记为 `good first issue`）：[The Pragmatic Programmer](https://github.com/booklib-ai/skills/issues/2) · [Clean Architecture](https://github.com/booklib-ai/skills/issues/3) · [A Philosophy of Software Design](https://github.com/booklib-ai/skills/issues/4) · [Accelerate](https://github.com/booklib-ai/skills/issues/8) · [更多 →](https://github.com/booklib-ai/skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+**待认领的书籍**（标记为 `good first issue`）：[The Pragmatic Programmer](https://github.com/zzzhangjian/clean-code-skills/issues/2) · [Clean Architecture](https://github.com/zzzhangjian/clean-code-skills/issues/3) · [A Philosophy of Software Design](https://github.com/zzzhangjian/clean-code-skills/issues/4) · [Accelerate](https://github.com/zzzhangjian/clean-code-skills/issues/8) · [更多 →](https://github.com/zzzhangjian/clean-code-skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 ---
 

@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" width="100" alt="booklib-ai skills"/>
+  <img src="assets/logo.svg" width="100" alt="zzzhangjian skills"/>
 </p>
 
-<h1 align="center">booklib-ai/skills</h1>
+<h1 align="center">zzzhangjian/clean-code-skills</h1>
 
 <p align="center">
   정통 프로그래밍 서적에 기반한 AI 에이전트 스킬 — Claude Code, Cursor, Copilot, Windsurf 지원.<br/>
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/v/@booklib/skills.svg" alt="npm 버전"/></a>
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/dw/@booklib/skills.svg" alt="다운로드 수"/></a>
-  <a href="https://github.com/booklib-ai/skills/stargazers"><img src="https://img.shields.io/github/stars/booklib-ai/skills?style=flat" alt="스타 수"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/v/clean-code-skills.svg" alt="npm 버전"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/dw/clean-code-skills.svg" alt="다운로드 수"/></a>
+  <a href="https://github.com/zzzhangjian/clean-code-skills/stargazers"><img src="https://img.shields.io/github/stars/zzzhangjian/clean-code-skills?style=flat" alt="스타 수"/></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="라이선스"/></a>
 </p>
 
@@ -32,13 +32,13 @@
 
 ```bash
 # 모든 것을 전역으로 설치
-npx @booklib/skills add --all --global
+npx github:zzzhangjian/clean-code-skills add --all --global
 
 # 또는 스택에 맞는 것만 설치
-npx @booklib/skills add --profile=ts --global       # TypeScript
-npx @booklib/skills add --profile=python --global   # Python
-npx @booklib/skills add --profile=rust --global     # Rust
-npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
+npx github:zzzhangjian/clean-code-skills add --profile=ts --global       # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=python --global   # Python
+npx github:zzzhangjian/clean-code-skills add --profile=rust --global     # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm --global      # Java / Kotlin
 ```
 
 ## 4가지 계층
@@ -53,15 +53,15 @@ npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
 **프로파일**은 언어 또는 도메인별로 4가지 계층을 모두 묶어서 설치합니다:
 
 ```bash
-npx @booklib/skills add --profile=python        # Python 스킬 + 커맨드 + 에이전트 + 규칙
-npx @booklib/skills add --profile=ts            # TypeScript
-npx @booklib/skills add --profile=rust          # Rust
-npx @booklib/skills add --profile=jvm           # Java + Kotlin + Spring Boot
-npx @booklib/skills add --profile=architecture  # DDD + 마이크로서비스 + 시스템 설계
-npx @booklib/skills add --profile=data          # 데이터 파이프라인 + DDIA
-npx @booklib/skills add --profile=ui            # Refactoring UI + 애니메이션 + 데이터 시각화
-npx @booklib/skills add --profile=lean          # 린 스타트업
-npx @booklib/skills add --profile=core          # 스킬 라우터 + 클린 코드 — 기본 추천값
+npx github:zzzhangjian/clean-code-skills add --profile=python        # Python 스킬 + 커맨드 + 에이전트 + 규칙
+npx github:zzzhangjian/clean-code-skills add --profile=ts            # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=rust          # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm           # Java + Kotlin + Spring Boot
+npx github:zzzhangjian/clean-code-skills add --profile=architecture  # DDD + 마이크로서비스 + 시스템 설계
+npx github:zzzhangjian/clean-code-skills add --profile=data          # 데이터 파이프라인 + DDIA
+npx github:zzzhangjian/clean-code-skills add --profile=ui            # Refactoring UI + 애니메이션 + 데이터 시각화
+npx github:zzzhangjian/clean-code-skills add --profile=lean          # 린 스타트업
+npx github:zzzhangjian/clean-code-skills add --profile=core          # 스킬 라우터 + 클린 코드 — 기본 추천값
 ```
 
 ---
@@ -86,7 +86,7 @@ npx @booklib/skills add --profile=core          # 스킬 라우터 + 클린 코�
 | [programming-with-rust](./skills/programming-with-rust/) | *Programming with Rust* | Donis Marshall |
 | [refactoring-ui](./skills/refactoring-ui/) | *Refactoring UI* | Wathan & Schoger |
 | [rust-in-action](./skills/rust-in-action/) | *Rust in Action* | Tim McNamara |
-| [skill-router](./skills/skill-router/) | 메타 스킬 — 최적 스킬로 자동 라우팅 | booklib-ai |
+| [skill-router](./skills/skill-router/) | 메타 스킬 — 최적 스킬로 자동 라우팅 | zzzhangjian |
 | [spring-boot-in-action](./skills/spring-boot-in-action/) | *Spring Boot in Action* | Craig Walls |
 | [storytelling-with-data](./skills/storytelling-with-data/) | *Storytelling with Data* | Cole Nussbaumer Knaflic |
 | [system-design-interview](./skills/system-design-interview/) | *System Design Interview(가상 면접 사례로 배우는 대규모 시스템 설계 기초)* | Alex Xu |
@@ -101,7 +101,7 @@ npx @booklib/skills add --profile=core          # 스킬 라우터 + 클린 코�
 
 | 에이전트 | 모델 | 적용 스킬 |
 |----------|------|----------|
-| `@booklib-reviewer` | sonnet | 최적 스킬로 자동 라우팅 — 모를 때 사용 |
+| `@skills-reviewer` | sonnet | 최적 스킬로 자동 라우팅 — 모를 때 사용 |
 | `@python-reviewer` | sonnet | effective-python · asyncio · web-scraping |
 | `@ts-reviewer` | sonnet | effective-typescript · clean-code-reviewer |
 | `@jvm-reviewer` | sonnet | effective-java · effective-kotlin · kotlin-in-action · spring-boot |
@@ -126,16 +126,16 @@ npx @booklib/skills add --profile=core          # 스킬 라우터 + 클린 코�
 | `rust` | Rust | *Programming with Rust* + *Rust in Action* — 소유권, 에러, 관용 패턴 |
 
 ```bash
-npx @booklib/skills add --rules             # 모든 규칙 설치
-npx @booklib/skills add --rules=python      # 특정 언어 규칙 설치
-npx @booklib/skills add --hooks             # 스킬 제안 훅 설치
+npx github:zzzhangjian/clean-code-skills add --rules             # 모든 규칙 설치
+npx github:zzzhangjian/clean-code-skills add --rules=python      # 특정 언어 규칙 설치
+npx github:zzzhangjian/clean-code-skills add --hooks             # 스킬 제안 훅 설치
 ```
 
 ---
 
 ## 스킬 라우팅
 
-어떤 스킬을 써야 할지 모를 때는 `skill-router` 메타 스킬이 자동으로 최적의 스킬을 선택합니다. `@booklib-reviewer` 에이전트는 이 로직을 엔드투엔드로 래핑합니다:
+어떤 스킬을 써야 할지 모를 때는 `skill-router` 메타 스킬이 자동으로 최적의 스킬을 선택합니다. `@skills-reviewer` 에이전트는 이 로직을 엔드투엔드로 래핑합니다:
 
 ```
 사용자: "Review my order processing service"
@@ -151,18 +151,18 @@ npx @booklib/skills add --hooks             # 스킬 제안 훅 설치
 
 ## 품질 평가
 
-각 스킬은 스킬 적용 시와 미적용 시 모두 평가가 실행되며, `claude-haiku-4-5`가 모델과 판정자 역할을 합니다. 베이스라인 대비 델타(delta)가 핵심 지표입니다.
+각 스킬은 스킬 적용 시와 미적용 시 모두 평가가 실행되며, 같은 모델이 응답과 판정을 맡습니다. 베이스라인 대비 델타(delta)가 핵심 지표입니다. 평가는 사용 가능한 프로바이더를 자동으로 감지합니다(Anthropic/OpenAI API 키, OpenAI 호환 엔드포인트, Claude Code CLI, Ollama). 무엇을 쓸지는 자유이며, 사용한 프로바이더는 `results.json`에 기록됩니다. 커밋된 결과는 Claude Code CLI로 생성된 것이므로, 자신의 프로바이더에서 다시 실행하면 동일한 조건에서 점수를 비교할 수 있습니다.
 
-**임계값:** 통과율 ≥ 80% · delta ≥ 20pp · 베이스라인 < 70%
+**임계값(`skills check`에서 강제):** 통과율 ≥ 80% · delta ≥ 20pp. 베이스라인이 낮을수록 스킬이 가치를 더할 여지가 큽니다.
 
-평가 실행: `ANTHROPIC_API_KEY=... npx @booklib/skills eval <스킬명>`
+평가 실행: `npx github:zzzhangjian/clean-code-skills eval <스킬명>`
 
 ---
 
 ## 저장소 구조
 
 ```
-booklib-ai/skills/
+zzzhangjian/clean-code-skills/
 ├── skills/      서적 기반 스킬 22개 (SKILL.md + 예제 + 평가)
 ├── agents/      자율 리뷰 에이전트 8개
 ├── commands/    슬래시 커맨드 22개 (스킬당 1개)
@@ -184,12 +184,12 @@ cp -r skills/clean-code-reviewer skills/your-book-name
 # 2. SKILL.md, examples/before.md, examples/after.md, evals/evals.json 편집
 
 # 3. 검증
-npx @booklib/skills check your-book-name
+npx github:zzzhangjian/clean-code-skills check your-book-name
 ```
 
 에이전트 추가 방법을 포함한 전체 가이드는 [CONTRIBUTING.md](./CONTRIBUTING.md)를 참조하세요.
 
-**오픈 요청** (`good first issue` 태그): [The Pragmatic Programmer](https://github.com/booklib-ai/skills/issues/2) · [Clean Architecture](https://github.com/booklib-ai/skills/issues/3) · [A Philosophy of Software Design](https://github.com/booklib-ai/skills/issues/4) · [Accelerate](https://github.com/booklib-ai/skills/issues/8) · [더 보기 →](https://github.com/booklib-ai/skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+**오픈 요청** (`good first issue` 태그): [The Pragmatic Programmer](https://github.com/zzzhangjian/clean-code-skills/issues/2) · [Clean Architecture](https://github.com/zzzhangjian/clean-code-skills/issues/3) · [A Philosophy of Software Design](https://github.com/zzzhangjian/clean-code-skills/issues/4) · [Accelerate](https://github.com/zzzhangjian/clean-code-skills/issues/8) · [더 보기 →](https://github.com/zzzhangjian/clean-code-skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 ---
 

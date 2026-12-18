@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" width="100" alt="booklib-ai skills"/>
+  <img src="assets/logo.svg" width="100" alt="zzzhangjian skills"/>
 </p>
 
-<h1 align="center">booklib-ai/skills</h1>
+<h1 align="center">zzzhangjian/clean-code-skills</h1>
 
 <p align="center">
   定番プログラミング書籍に基づいた AI エージェントスキル — Claude Code、Cursor、Copilot、Windsurf 対応。<br/>
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/v/@booklib/skills.svg" alt="npm バージョン"/></a>
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/dw/@booklib/skills.svg" alt="ダウンロード数"/></a>
-  <a href="https://github.com/booklib-ai/skills/stargazers"><img src="https://img.shields.io/github/stars/booklib-ai/skills?style=flat" alt="スター数"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/v/clean-code-skills.svg" alt="npm バージョン"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/dw/clean-code-skills.svg" alt="ダウンロード数"/></a>
+  <a href="https://github.com/zzzhangjian/clean-code-skills/stargazers"><img src="https://img.shields.io/github/stars/zzzhangjian/clean-code-skills?style=flat" alt="スター数"/></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="ライセンス"/></a>
 </p>
 
@@ -32,13 +32,13 @@
 
 ```bash
 # すべてをグローバルにインストール
-npx @booklib/skills add --all --global
+npx github:zzzhangjian/clean-code-skills add --all --global
 
 # あるいはスタックに合ったものだけをインストール
-npx @booklib/skills add --profile=ts --global       # TypeScript
-npx @booklib/skills add --profile=python --global   # Python
-npx @booklib/skills add --profile=rust --global     # Rust
-npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
+npx github:zzzhangjian/clean-code-skills add --profile=ts --global       # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=python --global   # Python
+npx github:zzzhangjian/clean-code-skills add --profile=rust --global     # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm --global      # Java / Kotlin
 ```
 
 ## 4 つの層
@@ -53,15 +53,15 @@ npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
 **プロファイル**は言語またはドメインごとに 4 層すべてをまとめてインストールします：
 
 ```bash
-npx @booklib/skills add --profile=python        # Python スキル + コマンド + エージェント + ルール
-npx @booklib/skills add --profile=ts            # TypeScript
-npx @booklib/skills add --profile=rust          # Rust
-npx @booklib/skills add --profile=jvm           # Java + Kotlin + Spring Boot
-npx @booklib/skills add --profile=architecture  # DDD + マイクロサービス + システム設計
-npx @booklib/skills add --profile=data          # データパイプライン + DDIA
-npx @booklib/skills add --profile=ui            # Refactoring UI + アニメーション + データ可視化
-npx @booklib/skills add --profile=lean          # リーンスタートアップ
-npx @booklib/skills add --profile=core          # スキルルーター + クリーンコード — 汎用デフォルト
+npx github:zzzhangjian/clean-code-skills add --profile=python        # Python スキル + コマンド + エージェント + ルール
+npx github:zzzhangjian/clean-code-skills add --profile=ts            # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=rust          # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm           # Java + Kotlin + Spring Boot
+npx github:zzzhangjian/clean-code-skills add --profile=architecture  # DDD + マイクロサービス + システム設計
+npx github:zzzhangjian/clean-code-skills add --profile=data          # データパイプライン + DDIA
+npx github:zzzhangjian/clean-code-skills add --profile=ui            # Refactoring UI + アニメーション + データ可視化
+npx github:zzzhangjian/clean-code-skills add --profile=lean          # リーンスタートアップ
+npx github:zzzhangjian/clean-code-skills add --profile=core          # スキルルーター + クリーンコード — 汎用デフォルト
 ```
 
 ---
@@ -86,7 +86,7 @@ npx @booklib/skills add --profile=core          # スキルルーター + クリ
 | [programming-with-rust](./skills/programming-with-rust/) | *Programming with Rust* | Donis Marshall |
 | [refactoring-ui](./skills/refactoring-ui/) | *Refactoring UI* | Wathan & Schoger |
 | [rust-in-action](./skills/rust-in-action/) | *Rust in Action* | Tim McNamara |
-| [skill-router](./skills/skill-router/) | メタスキル — 最適なスキルへ自動ルーティング | booklib-ai |
+| [skill-router](./skills/skill-router/) | メタスキル — 最適なスキルへ自動ルーティング | zzzhangjian |
 | [spring-boot-in-action](./skills/spring-boot-in-action/) | *Spring Boot in Action* | Craig Walls |
 | [storytelling-with-data](./skills/storytelling-with-data/) | *Storytelling with Data* | Cole Nussbaumer Knaflic |
 | [system-design-interview](./skills/system-design-interview/) | *System Design Interview* | Alex Xu |
@@ -101,7 +101,7 @@ npx @booklib/skills add --profile=core          # スキルルーター + クリ
 
 | エージェント | モデル | 適用スキル |
 |--------------|--------|-----------|
-| `@booklib-reviewer` | sonnet | 最適なスキルへ自動ルーティング — 迷ったらこれ |
+| `@skills-reviewer` | sonnet | 最適なスキルへ自動ルーティング — 迷ったらこれ |
 | `@python-reviewer` | sonnet | effective-python · asyncio · web-scraping |
 | `@ts-reviewer` | sonnet | effective-typescript · clean-code-reviewer |
 | `@jvm-reviewer` | sonnet | effective-java · effective-kotlin · kotlin-in-action · spring-boot |
@@ -126,16 +126,16 @@ npx @booklib/skills add --profile=core          # スキルルーター + クリ
 | `rust` | Rust | *Programming with Rust* + *Rust in Action* — 所有権・エラー・慣用パターン |
 
 ```bash
-npx @booklib/skills add --rules             # すべてのルールをインストール
-npx @booklib/skills add --rules=python      # 特定言語のルールをインストール
-npx @booklib/skills add --hooks             # スキル提案フックをインストール
+npx github:zzzhangjian/clean-code-skills add --rules             # すべてのルールをインストール
+npx github:zzzhangjian/clean-code-skills add --rules=python      # 特定言語のルールをインストール
+npx github:zzzhangjian/clean-code-skills add --hooks             # スキル提案フックをインストール
 ```
 
 ---
 
 ## スキルルーティング
 
-どのスキルを使えばいいかわからない場合は、`skill-router` メタスキルが自動的に最適なものを選択します。`@booklib-reviewer` エージェントはこのロジックをエンドツーエンドでラップしています：
+どのスキルを使えばいいかわからない場合は、`skill-router` メタスキルが自動的に最適なものを選択します。`@skills-reviewer` エージェントはこのロジックをエンドツーエンドでラップしています：
 
 ```
 ユーザー："Review my order processing service"
@@ -151,18 +151,18 @@ npx @booklib/skills add --hooks             # スキル提案フックをイン�
 
 ## 品質評価
 
-各スキルは、スキルあり・なしの両条件で評価が実行され、`claude-haiku-4-5` がモデルと評価者を兼ねます。ベースラインからのデルタ（delta）が主要な指標です。
+各スキルは、スキルあり・なしの両条件で評価が実行され、同じモデルが回答と評価を兼ねます。ベースラインからのデルタ（delta）が主要な指標です。評価は利用可能なプロバイダを自動検出します（Anthropic/OpenAI APIキー、OpenAI互換エンドポイント、Claude Code CLI、Ollama）。どれを使うかは自由で、使用したプロバイダは `results.json` に記録されます。コミット済みの結果は Claude Code CLI で生成したものなので、自分のプロバイダで再実行すれば同じ土俵でスコアを比較できます。
 
-**閾値：** 通過率 ≥ 80% · delta ≥ 20pp · ベースライン < 70%
+**閾値（`skills check` で強制）：** 通過率 ≥ 80% · delta ≥ 20pp。ベースラインが低いほど、スキルが付加価値を示す余地が大きくなります。
 
-評価実行：`ANTHROPIC_API_KEY=... npx @booklib/skills eval <スキル名>`
+評価実行：`npx github:zzzhangjian/clean-code-skills eval <スキル名>`
 
 ---
 
 ## リポジトリ構造
 
 ```
-booklib-ai/skills/
+zzzhangjian/clean-code-skills/
 ├── skills/      22 の書籍ベーススキル（SKILL.md + サンプル + 評価）
 ├── agents/      8 つの自律レビューエージェント
 ├── commands/    22 のスラッシュコマンド（スキルごとに 1 つ）
@@ -184,12 +184,12 @@ cp -r skills/clean-code-reviewer skills/your-book-name
 # 2. SKILL.md、examples/before.md、examples/after.md、evals/evals.json を編集
 
 # 3. 検証
-npx @booklib/skills check your-book-name
+npx github:zzzhangjian/clean-code-skills check your-book-name
 ```
 
 エージェントの追加方法を含む完全なガイドは [CONTRIBUTING.md](./CONTRIBUTING.md) を参照してください。
 
-**オープンリクエスト**（`good first issue` タグ付き）：[The Pragmatic Programmer](https://github.com/booklib-ai/skills/issues/2) · [Clean Architecture](https://github.com/booklib-ai/skills/issues/3) · [A Philosophy of Software Design](https://github.com/booklib-ai/skills/issues/4) · [Accelerate](https://github.com/booklib-ai/skills/issues/8) · [もっと見る →](https://github.com/booklib-ai/skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+**オープンリクエスト**（`good first issue` タグ付き）：[The Pragmatic Programmer](https://github.com/zzzhangjian/clean-code-skills/issues/2) · [Clean Architecture](https://github.com/zzzhangjian/clean-code-skills/issues/3) · [A Philosophy of Software Design](https://github.com/zzzhangjian/clean-code-skills/issues/4) · [Accelerate](https://github.com/zzzhangjian/clean-code-skills/issues/8) · [もっと見る →](https://github.com/zzzhangjian/clean-code-skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 ---
 

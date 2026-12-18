@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <img src="assets/logo.svg" width="100" alt="booklib-ai skills"/>
+  <img src="assets/logo.svg" width="100" alt="zzzhangjian skills"/>
 </p>
 
-<h1 align="center">booklib-ai/skills</h1>
+<h1 align="center">zzzhangjian/clean-code-skills</h1>
 
 <p align="center">
   Skills de agentes IA baseadas em livros canônicos de programação — para Claude Code, Cursor, Copilot e Windsurf.<br/>
@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/v/@booklib/skills.svg" alt="versão npm"/></a>
-  <a href="https://www.npmjs.com/package/@booklib/skills"><img src="https://img.shields.io/npm/dw/@booklib/skills.svg" alt="downloads"/></a>
-  <a href="https://github.com/booklib-ai/skills/stargazers"><img src="https://img.shields.io/github/stars/booklib-ai/skills?style=flat" alt="estrelas"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/v/clean-code-skills.svg" alt="versão npm"/></a>
+  <a href="https://www.npmjs.com/package/clean-code-skills"><img src="https://img.shields.io/npm/dw/clean-code-skills.svg" alt="downloads"/></a>
+  <a href="https://github.com/zzzhangjian/clean-code-skills/stargazers"><img src="https://img.shields.io/github/stars/zzzhangjian/clean-code-skills?style=flat" alt="estrelas"/></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="licença"/></a>
 </p>
 
@@ -32,13 +32,13 @@ Cada skill empacota as principais práticas de um livro de programação em inst
 
 ```bash
 # Instalar tudo globalmente
-npx @booklib/skills add --all --global
+npx github:zzzhangjian/clean-code-skills add --all --global
 
 # Ou instalar apenas o que sua stack precisa
-npx @booklib/skills add --profile=ts --global       # TypeScript
-npx @booklib/skills add --profile=python --global   # Python
-npx @booklib/skills add --profile=rust --global     # Rust
-npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
+npx github:zzzhangjian/clean-code-skills add --profile=ts --global       # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=python --global   # Python
+npx github:zzzhangjian/clean-code-skills add --profile=rust --global     # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm --global      # Java / Kotlin
 ```
 
 ## Quatro camadas
@@ -53,15 +53,15 @@ npx @booklib/skills add --profile=jvm --global      # Java / Kotlin
 **Perfis** agrupam todas as quatro camadas por linguagem ou domínio:
 
 ```bash
-npx @booklib/skills add --profile=python        # Python skills + comandos + agente + regras
-npx @booklib/skills add --profile=ts            # TypeScript
-npx @booklib/skills add --profile=rust          # Rust
-npx @booklib/skills add --profile=jvm           # Java + Kotlin + Spring Boot
-npx @booklib/skills add --profile=architecture  # DDD + microsserviços + design de sistemas
-npx @booklib/skills add --profile=data          # Pipelines de dados + DDIA
-npx @booklib/skills add --profile=ui            # Refactoring UI + animações + visualização
-npx @booklib/skills add --profile=lean          # Lean Startup
-npx @booklib/skills add --profile=core          # Skill router + clean code — boa opção padrão
+npx github:zzzhangjian/clean-code-skills add --profile=python        # Python skills + comandos + agente + regras
+npx github:zzzhangjian/clean-code-skills add --profile=ts            # TypeScript
+npx github:zzzhangjian/clean-code-skills add --profile=rust          # Rust
+npx github:zzzhangjian/clean-code-skills add --profile=jvm           # Java + Kotlin + Spring Boot
+npx github:zzzhangjian/clean-code-skills add --profile=architecture  # DDD + microsserviços + design de sistemas
+npx github:zzzhangjian/clean-code-skills add --profile=data          # Pipelines de dados + DDIA
+npx github:zzzhangjian/clean-code-skills add --profile=ui            # Refactoring UI + animações + visualização
+npx github:zzzhangjian/clean-code-skills add --profile=lean          # Lean Startup
+npx github:zzzhangjian/clean-code-skills add --profile=core          # Skill router + clean code — boa opção padrão
 ```
 
 ---
@@ -86,7 +86,7 @@ npx @booklib/skills add --profile=core          # Skill router + clean code — 
 | [programming-with-rust](./skills/programming-with-rust/) | *Programming with Rust* | Donis Marshall |
 | [refactoring-ui](./skills/refactoring-ui/) | *Refactoring UI* | Wathan & Schoger |
 | [rust-in-action](./skills/rust-in-action/) | *Rust in Action* | Tim McNamara |
-| [skill-router](./skills/skill-router/) | Meta-skill — roteia automaticamente para a skill ideal | booklib-ai |
+| [skill-router](./skills/skill-router/) | Meta-skill — roteia automaticamente para a skill ideal | zzzhangjian |
 | [spring-boot-in-action](./skills/spring-boot-in-action/) | *Spring Boot in Action* | Craig Walls |
 | [storytelling-with-data](./skills/storytelling-with-data/) | *Storytelling com Dados* | Cole Nussbaumer Knaflic |
 | [system-design-interview](./skills/system-design-interview/) | *System Design Interview* | Alex Xu |
@@ -101,7 +101,7 @@ Revisores autônomos que aplicam múltiplas skills em uma única execução. Inv
 
 | Agente | Modelo | Skills aplicadas |
 |--------|--------|-----------------|
-| `@booklib-reviewer` | sonnet | Roteia automaticamente — use quando não souber qual skill usar |
+| `@skills-reviewer` | sonnet | Roteia automaticamente — use quando não souber qual skill usar |
 | `@python-reviewer` | sonnet | effective-python · asyncio · web-scraping |
 | `@ts-reviewer` | sonnet | effective-typescript · clean-code-reviewer |
 | `@jvm-reviewer` | sonnet | effective-java · effective-kotlin · kotlin-in-action · spring-boot |
@@ -126,16 +126,16 @@ Padrões de código sempre ativos — instalados em `.claude/rules/` e carregado
 | `rust` | Rust | *Programming with Rust* + *Rust in Action* — ownership, erros, idiomas |
 
 ```bash
-npx @booklib/skills add --rules             # instalar todas as regras
-npx @booklib/skills add --rules=python      # instalar regras de uma linguagem
-npx @booklib/skills add --hooks             # instalar o hook de sugestão de skills
+npx github:zzzhangjian/clean-code-skills add --rules             # instalar todas as regras
+npx github:zzzhangjian/clean-code-skills add --rules=python      # instalar regras de uma linguagem
+npx github:zzzhangjian/clean-code-skills add --hooks             # instalar o hook de sugestão de skills
 ```
 
 ---
 
 ## Roteamento de skills
 
-Não sabe qual skill usar? A meta-skill `skill-router` seleciona a melhor automaticamente, e o agente `@booklib-reviewer` encapsula essa lógica de ponta a ponta:
+Não sabe qual skill usar? A meta-skill `skill-router` seleciona a melhor automaticamente, e o agente `@skills-reviewer` encapsula essa lógica de ponta a ponta:
 
 ```
 Usuário: "Review my order processing service"
@@ -151,18 +151,18 @@ Usuário: "Review my order processing service"
 
 ## Qualidade
 
-As skills são avaliadas com e sem a skill ativa, usando `claude-haiku-4-5` como modelo e juiz. O delta em relação ao baseline é o indicador principal.
+As skills são avaliadas com e sem a skill ativa, com o mesmo modelo respondendo e julgando. O delta em relação ao baseline é o indicador principal. As avaliações detectam automaticamente o provider disponível (chave de API Anthropic/OpenAI, endpoint compatível com OpenAI, Claude Code CLI ou Ollama) — a escolha é sua, e o provider usado fica registrado no `results.json`. Os resultados commitados foram gerados pelo Claude Code CLI; execute novamente no seu provider para comparar pontuações em pé de igualdade.
 
-**Limites:** taxa de aprovação ≥ 80% · delta ≥ 20pp · baseline < 70%
+**Limites (aplicados pelo `skills check`):** taxa de aprovação ≥ 80% · delta ≥ 20pp. Um baseline mais baixo significa mais espaço para a skill agregar valor.
 
-Executar avaliações: `ANTHROPIC_API_KEY=... npx @booklib/skills eval <nome>`
+Executar avaliações: `npx github:zzzhangjian/clean-code-skills eval <nome>`
 
 ---
 
 ## Estrutura do repositório
 
 ```
-booklib-ai/skills/
+zzzhangjian/clean-code-skills/
 ├── skills/      22 skills baseadas em livros (SKILL.md + exemplos + avaliações)
 ├── agents/      8 agentes revisores autônomos
 ├── commands/    22 slash commands, um por skill
@@ -184,12 +184,12 @@ cp -r skills/clean-code-reviewer skills/your-book-name
 # 2. Edite SKILL.md, examples/before.md, examples/after.md, evals/evals.json
 
 # 3. Valide
-npx @booklib/skills check your-book-name
+npx github:zzzhangjian/clean-code-skills check your-book-name
 ```
 
 Veja o [CONTRIBUTING.md](./CONTRIBUTING.md) para o guia completo, incluindo como adicionar agentes.
 
-**Solicitações em aberto** (tag `good first issue`): [The Pragmatic Programmer](https://github.com/booklib-ai/skills/issues/2) · [Clean Architecture](https://github.com/booklib-ai/skills/issues/3) · [A Philosophy of Software Design](https://github.com/booklib-ai/skills/issues/4) · [Accelerate](https://github.com/booklib-ai/skills/issues/8) · [mais →](https://github.com/booklib-ai/skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+**Solicitações em aberto** (tag `good first issue`): [The Pragmatic Programmer](https://github.com/zzzhangjian/clean-code-skills/issues/2) · [Clean Architecture](https://github.com/zzzhangjian/clean-code-skills/issues/3) · [A Philosophy of Software Design](https://github.com/zzzhangjian/clean-code-skills/issues/4) · [Accelerate](https://github.com/zzzhangjian/clean-code-skills/issues/8) · [mais →](https://github.com/zzzhangjian/clean-code-skills/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 
 ---
 

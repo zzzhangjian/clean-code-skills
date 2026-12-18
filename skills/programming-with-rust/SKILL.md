@@ -14,20 +14,12 @@ Apply the practices from Donis Marshall's "Programming with Rust" to review exis
 
 ## Reference Files
 
-- `ref-01-fundamentals.md` — Ch 1-3: Rust model, tooling, variables, primitives, references
-- `ref-02-types-strings.md` — Ch 4-5: String vs &str, formatting, Display/Debug traits
-- `ref-03-control-collections.md` — Ch 6-7: Control flow, iterators, arrays, Vec, HashMap
-- `ref-04-ownership-lifetimes.md` — Ch 8-10: Ownership, move semantics, borrowing, lifetimes
-- `ref-05-functions-errors.md` — Ch 11-12: Functions, Result, Option, panics, custom errors
-- `ref-06-structs-generics.md` — Ch 13-14: Structs, impl blocks, generics, bounds
-- `ref-07-patterns-closures.md` — Ch 15-16: Pattern matching, closures, Fn/FnMut/FnOnce
-- `ref-08-traits.md` — Ch 17: Trait definition, dispatch, supertraits, associated types
-- `ref-09-concurrency.md` — Ch 18-19: Threads, channels, Mutex, RwLock, atomics
-- `ref-10-advanced.md` — Ch 20-23: Memory, interior mutability, macros, FFI, modules
+- `references/api_reference.md` — Chapter reference covering all 23 chapters: fundamentals, strings, control flow, collections, ownership, lifetimes, references, functions, error handling, structs, generics, patterns, closures, traits, threads, memory, macros, FFI, modules
+- `references/practices-catalog.md` — Before/after examples for the highest-impact idioms: borrow instead of clone, move semantics, borrow rules, lifetime elision, `Result` + `?`, custom error types, trait dispatch, pattern matching, closures, `Arc<Mutex<T>>`, `RefCell`, module visibility
 
 ## How to Use This Skill
 
-**Before responding**, read the reference files relevant to the code's topic. For ownership/borrowing issues read `ref-04`. For error handling read `ref-05`. For a full review, read all files.
+**Before responding**, read the reference files relevant to the code's topic. For ownership/borrowing issues read the Ownership, References, and Lifetimes sections of `references/practices-catalog.md` and Ch 8-10 of `references/api_reference.md`. For error handling read Ch 12 of `references/api_reference.md`. For a full review, read both files.
 
 ---
 
@@ -36,7 +28,7 @@ Apply the practices from Donis Marshall's "Programming with Rust" to review exis
 When the user asks you to **review** Rust code, follow this process:
 
 ### Step 1: Read Relevant References
-Identify which chapters apply. If unsure, read all reference files.
+Identify which chapters apply. If unsure, read both reference files.
 
 ### Step 2: Analyze the Code
 

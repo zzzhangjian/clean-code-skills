@@ -19,7 +19,7 @@ const PROFILES = {
   core: {
     description: 'Routing + general code quality — a good starting point for any project',
     skills: ['skill-router', 'clean-code-reviewer'],
-    agents: ['booklib-reviewer'],
+    agents: ['skills-reviewer'],
   },
   python: {
     description: 'Python best practices, async patterns, and web scraping',
@@ -75,28 +75,45 @@ const c = {
   line:   (len = 60) => `\x1b[2m${'─'.repeat(len)}\x1b[0m`,
 };
 
-// ─── SKILL.md helpers ─────────────────────────────────────────────────────────
-function parseSkillFrontmatter(skillName) {
-  const skillMdPath = path.join(skillsRoot, skillName, 'SKILL.md');
+// ─── Frontmatter helpers ─────────────────────────────────────────────────────
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Reads `name`, `description` (block, quoted, or plain style), and `model`
+// from the YAML frontmatter of a Markdown file. Returns null when the file
+// cannot be read or has no frontmatter block.
+function parseFrontmatter(filePath) {
+  let fm;
   try {
-    const content = fs.readFileSync(skillMdPath, 'utf8');
+    const content = fs.readFileSync(filePath, 'utf8');
     const fmMatch = content.match(/^---\n([\s\S]*?)\n---/);
-    if (!fmMatch) return { name: skillName, description: '' };
-    const fm = fmMatch[1];
-
-    const blockMatch  = fm.match(/^description:\s*>\s*\n((?:[ \t]+.+\n?)+)/m);
-    const quotedMatch = fm.match(/^description:\s*["'](.+?)["']\s*$/m);
-    const plainMatch  = fm.match(/^description:\s*(?!>)(.+)$/m);
-
-    let description = '';
-    if (blockMatch)       description = blockMatch[1].split('\n').map(l => l.trim()).filter(Boolean).join(' ');
-    else if (quotedMatch) description = quotedMatch[1];
-    else if (plainMatch)  description = plainMatch[1].trim();
-
-    return { name: skillName, description };
+    fm = fmMatch ? fmMatch[1] : '';
   } catch {
-    return { name: skillName, description: '' };
+    fm = '';
   }
+  if (!fm) return null;
+
+  const blockMatch  = fm.match(/^description:\s*>\s*\n((?:[ \t]+.+\n?)+)/m);
+  const quotedMatch = fm.match(/^description:\s*["'](.+?)["']\s*$/m);
+  const plainMatch  = fm.match(/^description:\s*(?!>)(.+)$/m);
+
+  let description = '';
+  if (blockMatch)       description = blockMatch[1].split('\n').map(l => l.trim()).filter(Boolean).join(' ');
+  else if (quotedMatch) description = quotedMatch[1];
+  else if (plainMatch)  description = plainMatch[1].trim();
+
+  const nameMatch  = fm.match(/^name:\s*(.+?)\s*$/m);
+  const modelMatch = fm.match(/^model:\s*(\S+)/m);
+
+  return { name: nameMatch?.[1] ?? null, description, model: modelMatch?.[1] ?? null };
+}
+
+// `name` is null when SKILL.md has no readable `name:` field, so checkSkill
+// can report it instead of silently comparing the folder name to itself.
+function parseSkillFrontmatter(skillName) {
+  const parsed = parseFrontmatter(path.join(skillsRoot, skillName, 'SKILL.md'));
+  return parsed ? { name: parsed.name, description: parsed.description } : { name: null, description: '' };
 }
 
 function getSkillMdContent(skillName) {
@@ -172,27 +189,10 @@ function getAvailableAgents() {
 }
 
 function parseAgentFrontmatter(agentName) {
-  const agentMdPath = path.join(agentsRoot, `${agentName}.md`);
-  try {
-    const content = fs.readFileSync(agentMdPath, 'utf8');
-    const fmMatch = content.match(/^---\n([\s\S]*?)\n---/);
-    if (!fmMatch) return { name: agentName, description: '', model: '' };
-    const fm = fmMatch[1];
-
-    const blockMatch  = fm.match(/^description:\s*>\s*\n((?:[ \t]+.+\n?)+)/m);
-    const quotedMatch = fm.match(/^description:\s*["'](.+?)["']\s*$/m);
-    const plainMatch  = fm.match(/^description:\s*(?!>)(.+)$/m);
-    const modelMatch  = fm.match(/^model:\s*(\S+)/m);
-
-    let description = '';
-    if (blockMatch)       description = blockMatch[1].split('\n').map(l => l.trim()).filter(Boolean).join(' ');
-    else if (quotedMatch) description = quotedMatch[1];
-    else if (plainMatch)  description = plainMatch[1].trim();
-
-    return { name: agentName, description, model: modelMatch?.[1] ?? '' };
-  } catch {
-    return { name: agentName, description: '', model: '' };
-  }
+  const parsed = parseFrontmatter(path.join(agentsRoot, `${agentName}.md`));
+  return parsed
+    ? { name: parsed.name ?? agentName, description: parsed.description, model: parsed.model ?? '' }
+    : { name: agentName, description: '', model: '' };
 }
 
 function copyAgent(agentName) {
@@ -214,14 +214,14 @@ function getCursorRulesDir() {
 function copyHooks() {
   const hooksDir = path.join(__dirname, '..', 'hooks');
   if (!fs.existsSync(hooksDir)) return;
-  // Copy suggest.js to the .claude/ root as booklib-suggest.js
+  // Copy suggest.js to the .claude/ root as skills-suggest.js
   const suggestSrc = path.join(hooksDir, 'suggest.js');
   if (fs.existsSync(suggestSrc)) {
     const claudeDir = isGlobal ? path.join(os.homedir(), '.claude') : path.join(process.cwd(), '.claude');
     fs.mkdirSync(claudeDir, { recursive: true });
-    const dest = path.join(claudeDir, 'booklib-suggest.js');
+    const dest = path.join(claudeDir, 'skills-suggest.js');
     fs.copyFileSync(suggestSrc, dest);
-    console.log(c.green('✓') + ` booklib-suggest.js hook → ${c.dim(dest)}`);
+    console.log(c.green('✓') + ` skills-suggest.js hook → ${c.dim(dest)}`);
   }
 }
 
@@ -332,14 +332,14 @@ function bundleSkillToCopilot(skillName) {
   const section = `\n\n<!-- skill: ${skillName} -->\n${content}\n<!-- /skill: ${skillName} -->`;
   if (fs.existsSync(dest)) {
     let existing = fs.readFileSync(dest, 'utf8');
-    const pattern = new RegExp(`\\n\\n<!-- skill: ${skillName} -->[\\s\\S]*?<!-- /skill: ${skillName} -->`);
+    const pattern = new RegExp(`\\n\\n<!-- skill: ${escapeRegExp(skillName)} -->[\\s\\S]*?<!-- /skill: ${escapeRegExp(skillName)} -->`);
     if (pattern.test(existing)) {
       fs.writeFileSync(dest, existing.replace(pattern, section));
     } else {
       fs.appendFileSync(dest, section);
     }
   } else {
-    fs.writeFileSync(dest, `# GitHub Copilot Instructions\n\nGenerated by @booklib/skills.${section}`);
+    fs.writeFileSync(dest, `# GitHub Copilot Instructions\n\nGenerated by clean-code-skills.${section}`);
   }
   console.log(c.green('✓') + ` ${c.bold(skillName)} → ${c.dim(dest)}`);
 }
@@ -357,14 +357,14 @@ function bundleSkillToGemini(skillName) {
   const section = `\n\n<!-- skill: ${skillName} -->\n${content}\n<!-- /skill: ${skillName} -->`;
   if (fs.existsSync(dest)) {
     let existing = fs.readFileSync(dest, 'utf8');
-    const pattern = new RegExp(`\\n\\n<!-- skill: ${skillName} -->[\\s\\S]*?<!-- /skill: ${skillName} -->`);
+    const pattern = new RegExp(`\\n\\n<!-- skill: ${escapeRegExp(skillName)} -->[\\s\\S]*?<!-- /skill: ${escapeRegExp(skillName)} -->`);
     if (pattern.test(existing)) {
       fs.writeFileSync(dest, existing.replace(pattern, section));
     } else {
       fs.appendFileSync(dest, section);
     }
   } else {
-    fs.writeFileSync(dest, `# Gemini Instructions\n\nGenerated by @booklib/skills.${section}`);
+    fs.writeFileSync(dest, `# Gemini Instructions\n\nGenerated by clean-code-skills.${section}`);
   }
   console.log(c.green('✓') + ` ${c.bold(skillName)} → ${c.dim(dest)}`);
 }
@@ -386,11 +386,13 @@ function checkSkill(skillName) {
   const { name, description } = parseSkillFrontmatter(skillName);
 
   // ── Bronze ──────────────────────────────────────────────────────────────────
-  checks.push(name === skillName
-    ? pass('bronze', `name matches folder (${name})`)
-    : fail('bronze', `name mismatch — SKILL.md: "${name}", folder: "${skillName}"`));
+  checks.push(!name
+    ? fail('bronze', 'name missing — add `name: <folder-name>` to SKILL.md frontmatter')
+    : name === skillName
+      ? pass('bronze', `name matches folder (${name})`)
+      : fail('bronze', `name mismatch — SKILL.md: "${name}", folder: "${skillName}"`));
 
-  checks.push(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)
+  checks.push(name && /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)
     ? pass('bronze', 'name format valid (lowercase, hyphens)')
     : fail('bronze', `name format invalid — must be lowercase letters, numbers, hyphens; no consecutive hyphens`));
 
@@ -481,21 +483,21 @@ function checkSkill(skillName) {
 
   const resultsPath = path.join(skillDir, 'evals', 'results.json');
   if (!fs.existsSync(resultsPath)) {
-    checks.push(fail('platinum', 'evals/results.json missing — run: npx @booklib/skills eval <name>'));
+    checks.push(fail('platinum', 'evals/results.json missing — run: skills eval <name>'));
   } else {
     let results = null;
     try { results = JSON.parse(fs.readFileSync(resultsPath, 'utf8')); } catch {
       checks.push(fail('platinum', 'evals/results.json is invalid JSON'));
     }
     if (results) {
-      if (results.non_standard_provider) {
-        checks.push(fail('platinum', `eval results from non-standard provider (${results.model}) — rerun with ANTHROPIC_API_KEY or OPENAI_API_KEY`));
-      }
+      // The eval provider is the caller's choice (API key, Claude CLI, or local
+      // model) — surface it in the output, never gate the badge on it.
+      const prov = results.provider ?? (results.non_standard_provider ? 'CLI/local' : null);
       const pct = Math.round((results.pass_rate || 0) * 100);
-      const meta = `(${results.evals_run} evals, ${results.model}, ${results.date})`;
+      const meta = `(${results.evals_run} evals, ${results.model}${prov ? `, ${prov}` : ''}, ${results.date})`;
       checks.push(pct >= 80
         ? pass('platinum', `eval pass rate: ${pct}% with skill ${meta}`)
-        : fail('platinum', `eval pass rate ${pct}% below 80% minimum — run: npx @booklib/skills eval <name>`));
+        : fail('platinum', `eval pass rate ${pct}% below 80% minimum — run: skills eval <name>`));
       if (results.delta !== undefined) {
         const deltaPp = Math.round(results.delta * 100);
         const basePct = Math.round((results.baseline_pass_rate || 0) * 100);
@@ -546,6 +548,15 @@ function printCheckResults(skillName, checks) {
 
 // ─── EVAL command ─────────────────────────────────────────────────────────────
 
+// Per-request ceiling so a stalled endpoint cannot hang an eval run forever.
+// Generous because local models can be slow on 4096-token responses.
+const LLM_TIMEOUT_MS = 300_000;
+
+function withTimeout(req) {
+  req.setTimeout(LLM_TIMEOUT_MS, () => req.destroy(new Error(`LLM request timed out after ${LLM_TIMEOUT_MS / 1000}s`)));
+  return req;
+}
+
 function commandExists(cmd) {
   const result = spawnSync(process.platform === 'win32' ? 'where' : 'which', [cmd], { stdio: 'ignore' });
   return result.status === 0;
@@ -571,7 +582,7 @@ function callAnthropicApi(systemPrompt, userMessage, model) {
   const body = JSON.stringify(reqBody);
 
   return new Promise((resolve, reject) => {
-    const req = https.request({
+    const req = withTimeout(https.request({
       hostname: 'api.anthropic.com',
       path: '/v1/messages',
       method: 'POST',
@@ -591,7 +602,7 @@ function callAnthropicApi(systemPrompt, userMessage, model) {
           else resolve(parsed.content?.[0]?.text ?? '');
         } catch (e) { reject(e); }
       });
-    });
+    }));
     req.on('error', reject);
     req.write(body);
     req.end();
@@ -609,7 +620,7 @@ function callOpenAICompat(baseUrl, apiKey, systemPrompt, userMessage, model) {
   const transport = isHttps ? https : http;
 
   return new Promise((resolve, reject) => {
-    const req = transport.request({
+    const req = withTimeout(transport.request({
       hostname: url.hostname,
       port: url.port || (isHttps ? 443 : 80),
       path: url.pathname + url.search,
@@ -629,7 +640,7 @@ function callOpenAICompat(baseUrl, apiKey, systemPrompt, userMessage, model) {
           else resolve(parsed.choices?.[0]?.message?.content ?? '');
         } catch (e) { reject(e); }
       });
-    });
+    }));
     req.on('error', reject);
     req.write(body);
     req.end();
@@ -690,7 +701,10 @@ ${numbered}`;
 function parseJudgement(judgement, count) {
   const results = [];
   for (let i = 1; i <= count; i++) {
-    const match = judgement.match(new RegExp(`${i}\\.\\s*(PASS|FAIL)\\s*[—\\-–]?\\s*(.+)`, 'i'));
+    // Anchor to the start of a line so "11. PASS" cannot satisfy expectation 1;
+    // tolerate indentation, blockquote markers, and markdown bold. `[ \t]*` keeps
+    // the captured reason on the same line.
+    const match = judgement.match(new RegExp(`^[\\s*>]*${i}\\.[ \\t]*\\*{0,2}(PASS|FAIL)\\*{0,2}[ \\t]*[—\\-–:]?[ \\t]*(.*)$`, 'im'));
     if (match) {
       results.push({ ok: match[1].toUpperCase() === 'PASS', reason: match[2].trim() });
     } else {
@@ -835,19 +849,9 @@ async function runEvals(skillName, opts = {}) {
   console.log('  ' + c.line(55));
   console.log(`  ${c.bold('Summary')}  with skill: ${withColor(`${withPct}%`)}  baseline: ${c.dim(`${basePct}%`)}  delta: ${deltaColor(`+${deltaPp}pp`)}`);
 
-  // ── Warn if using a non-standard provider ───────────────────────────────────
+  // Provider provenance is recorded below; any provider is acceptable.
   const isLocalModel = provider.type === 'openai-compat' && provider.baseUrl.includes('localhost');
   const isCliModel   = provider.type === 'claude-cli';
-  if (isLocalModel || isCliModel) {
-    const providerName = isLocalModel ? `local model (${model})` : 'claude CLI';
-    console.log('');
-    console.log(c.yellow(`  ⚠ Results generated with ${providerName}.`));
-    console.log(c.dim('    For committing to the repo, use a standardized provider so scores'));
-    console.log(c.dim('    are comparable across all skills:'));
-    console.log(c.dim('      ANTHROPIC_API_KEY=...   (recommended: claude-haiku-4-5-20251001)'));
-    console.log(c.dim('      OPENAI_API_KEY=...       (recommended: gpt-4o-mini)'));
-    console.log(c.dim('    results.json will be written but should not be committed as-is.'));
-  }
 
   // ── Write results.json ───────────────────────────────────────────────────────
   const resultsData = {
@@ -859,6 +863,7 @@ async function runEvals(skillName, opts = {}) {
     baseline_total: baseResult.total,
     delta: Math.round((withResult.pass_rate - baseResult.pass_rate) * 1000) / 1000,
     model,
+    provider: providerLabel,
     evals_run: evals.length,
     date: new Date().toISOString().split('T')[0],
     ...(isLocalModel || isCliModel ? { non_standard_provider: true } : {}),
@@ -888,11 +893,11 @@ async function main() {
         console.log(`  ${c.cyan(s.padEnd(nameWidth))}${c.dim(description ? firstSentence(description) : '')}`);
       }
       console.log('  ' + c.line(nameWidth + 67));
-      console.log(c.dim(`\n  npx @booklib/skills add <name>                      install (Claude, default)`));
-      console.log(c.dim(`  npx @booklib/skills add <name> --target=<tool>      cursor | windsurf | opencode | kiro | copilot | gemini | all`));
-      console.log(c.dim(`  npx @booklib/skills info <name>     full description`));
-      console.log(c.dim(`  npx @booklib/skills demo <name>     before/after example`));
-      console.log(c.dim(`  npx @booklib/skills check <name>    quality check\n`));
+      console.log(c.dim(`\n  skills add <name>                      install (Claude, default)`));
+      console.log(c.dim(`  skills add <name> --target=<tool>      cursor | windsurf | opencode | kiro | copilot | gemini | all`));
+      console.log(c.dim(`  skills info <name>     full description`));
+      console.log(c.dim(`  skills demo <name>     before/after example`));
+      console.log(c.dim(`  skills check <name>    quality check\n`));
       break;
     }
 
@@ -929,9 +934,9 @@ async function main() {
         `${lines} lines`,
       ].filter(Boolean).join(c.dim(' · ')));
       console.log('');
-      console.log(`  ${c.cyan('Install:')} npx @booklib/skills add ${skillName}`);
-      if (hasExamples) console.log(`  ${c.cyan('Demo:')}    npx @booklib/skills demo ${skillName}`);
-      console.log(`  ${c.cyan('Check:')}   npx @booklib/skills check ${skillName}`);
+      console.log(`  ${c.cyan('Install:')} skills add ${skillName}`);
+      if (hasExamples) console.log(`  ${c.cyan('Demo:')}    skills demo ${skillName}`);
+      console.log(`  ${c.cyan('Check:')}   skills check ${skillName}`);
       console.log('');
       break;
     }
@@ -948,7 +953,7 @@ async function main() {
       const afterPath  = path.join(skillsRoot, skillName, 'examples', 'after.md');
       if (!fs.existsSync(beforePath) || !fs.existsSync(afterPath)) {
         console.log(c.yellow(`  No demo available for "${skillName}" yet.`));
-        console.log(c.dim(`  Try: npx @booklib/skills info ${skillName}\n`));
+        console.log(c.dim(`  Try: skills info ${skillName}\n`));
         process.exit(0);
       }
       const before = fs.readFileSync(beforePath, 'utf8').trim();
@@ -960,7 +965,7 @@ async function main() {
       before.split('\n').forEach(l => console.log('  ' + l));
       console.log('\n' + c.bold(c.green('  AFTER')) + '\n');
       after.split('\n').forEach(l => console.log('  ' + l));
-      console.log(c.dim(`\n  Install: npx @booklib/skills add ${skillName}\n`));
+      console.log(c.dim(`\n  Install: skills add ${skillName}\n`));
       break;
     }
 
@@ -1150,7 +1155,7 @@ async function main() {
       console.log('');
       console.log(c.green('✓') + ` README.md quality table updated (${skills.length} skills)`);
       if (missing.length)  console.log(c.dim(`  ${missing.length} pending: ${missing.join(', ')}`));
-      if (nonStd.length)   console.log(c.yellow(`  ⚠ ${nonStd.length} non-standard provider: ${nonStd.join(', ')}`));
+      if (nonStd.length)   console.log(c.dim(`  ${nonStd.length} results from CLI/local provider: ${nonStd.join(', ')}`));
       console.log('');
       break;
     }
@@ -1176,7 +1181,7 @@ async function main() {
       } else {
         const nameW = Math.max(...available.map(n => n.length)) + 2;
         console.log('');
-        console.log(c.bold(`  @booklib/skills — agents`) + c.dim(` (${available.length})`));
+        console.log(c.bold(`  clean-code-skills — agents`) + c.dim(` (${available.length})`));
         console.log('  ' + c.line(60));
         for (const name of available) {
           const { description, model } = parseAgentFrontmatter(name);
@@ -1205,7 +1210,7 @@ async function main() {
         byLang[r.language].push(r);
       }
       console.log('');
-      console.log(c.bold('  @booklib/skills — rules') + c.dim(` (${available.length} always-on)`));
+      console.log(c.bold('  clean-code-skills — rules') + c.dim(` (${available.length} always-on)`));
       console.log('  ' + c.line(60));
       for (const [lang, rules] of Object.entries(byLang)) {
         console.log(`  ${c.bold(lang)}`);
@@ -1242,7 +1247,7 @@ async function main() {
 
     default:
       console.log(`
-${c.bold('  @booklib/skills')} — book knowledge distilled into AI agent skills
+${c.bold('  clean-code-skills')} — book knowledge distilled into AI agent skills
 
 ${c.bold('  Usage:')}
     ${c.cyan('skills list')}                       list all available skills

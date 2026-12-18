@@ -14,20 +14,12 @@ Apply the 62 items from Dan Vanderkam's "Effective TypeScript" to review existin
 
 ## Reference Files
 
-This skill includes categorized reference files covering all 62 items:
-
-- `ref-01-getting-to-know-ts.md` — Items 1-5: TS/JS relationship, compiler options, code generation, structural typing, any
-- `ref-02-type-system.md` — Items 6-18: editor, sets, type vs value space, declarations vs assertions, object wrappers, excess property checking, generics, readonly, mapped types
-- `ref-03-type-inference.md` — Items 19-27: inferable types, widening, narrowing, objects at once, aliases, async/await, context, functional constructs
-- `ref-04-type-design.md` — Items 28-37: valid states, Postel's Law, documentation, null perimeter, unions of interfaces, string types, branded types
-- `ref-05-working-with-any.md` — Items 38-44: narrowest scope, precise any variants, unsafe assertions, evolving any, unknown, monkey patching, type coverage
-- `ref-06-type-declarations.md` — Items 45-52: devDependencies, three versions, export types, TSDoc, this in callbacks, conditional types, mirror types, testing types
-- `ref-07-writing-running-code.md` — Items 53-57: ECMAScript features, iterating objects, DOM hierarchy, private, source maps
-- `ref-08-migrating.md` — Items 58-62: modern JS, @ts-check, allowJs, module-by-module, noImplicitAny
+- `references/api_reference.md` — All 62 items organized by the book's 8 chapters: getting to know TypeScript (Items 1-5), the type system (6-18), type inference (19-27), type design (28-37), working with `any` (38-44), type declarations (45-52), writing and running code (53-57), migrating (58-62)
+- `references/practices-catalog.md` — Before/after examples for the highest-impact items: compiler options, declarations vs assertions, `type` vs `interface`, `readonly`, narrowing, async/await, valid states, null at the perimeter, unions of interfaces, precise string types, scoping `any`, hiding unsafe assertions, `unknown`, exporting types, TSDoc, ECMAScript features, `noImplicitAny`
 
 ## How to Use This Skill
 
-**Before responding**, read the relevant reference files based on the code's topic. For a general review, read all files. For targeted work (e.g., type design), read the specific reference (e.g., `ref-04-type-design.md`).
+**Before responding**, read the reference files relevant to the code's topic. For a general review, read both files. For targeted work (e.g., type design), read that chapter's section in `references/api_reference.md` and the matching items in `references/practices-catalog.md`.
 
 ---
 
@@ -36,7 +28,7 @@ This skill includes categorized reference files covering all 62 items:
 When the user asks you to **review** existing TypeScript code, follow this process:
 
 ### Step 1: Read Relevant References
-Determine which chapters apply to the code under review and read those reference files. If unsure, read all of them.
+Determine which chapters apply to the code under review and read those sections of `references/api_reference.md`. If unsure, read both reference files.
 
 ### Step 2: Analyze the Code
 Before listing issues, first ask: **Is this code already applying Effective TypeScript principles?** Look for positive signals:
