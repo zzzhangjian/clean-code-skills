@@ -39,6 +39,7 @@ npx github:zzzhangjian/clean-code-skills add --all -g
 
 ```
 skills/
+├── SKILL.md             # Capability guide + manifest of all 22 skills
 ├── <skill-name>/
 │   ├── SKILL.md          # Required — instructions + YAML frontmatter
 │   ├── examples/         # before.md and after.md

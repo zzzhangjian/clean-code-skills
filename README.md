@@ -194,7 +194,7 @@ Run evals: `npx github:zzzhangjian/clean-code-skills eval <name>` — provider a
 
 ```
 zzzhangjian/clean-code-skills/
-├── skills/      22 book-grounded skills (SKILL.md + examples + references + evals)
+├── skills/      22 book-grounded skills + SKILL.md capability guide (per-skill examples/references/evals)
 ├── agents/      8 autonomous reviewer agents
 ├── commands/    22 slash commands, one per skill
 ├── rules/       6 always-on language standards

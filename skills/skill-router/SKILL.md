@@ -1,7 +1,7 @@
 ---
 name: skill-router
 description: >
-  Select the 1-2 most relevant clean-code-skills for a given file, PR, or task.
+  Select the 1-2 most relevant skills from this library for a given file, PR, or task.
   Use before applying any skill when unsure which book's lens applies, or when
   multiple skills could apply. Trigger on "which skill", "which book", "route this",
   "what skill should I use", or whenever a user describes a task without specifying
