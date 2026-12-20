@@ -249,3 +249,27 @@ Each recommendation references the specific chapter/concept.
 - **Praise correct application explicitly** — When a hypothesis is falsifiable, say so. When a riskiest assumption is named separately (even if worded differently than you would choose), praise the identification. When an MVP type is correctly chosen, say so. When pivot/persevere criteria are pre-defined, say so. When metrics have specific numerical thresholds, praise the quantification. Naming what is correct is as important as naming what is wrong.
 - For deeper practice details, read `references/api_reference.md` before applying strategy.
 - For review checklists, read `references/review-checklist.md` before reviewing strategy.
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Assess Mode** — judging a product or strategy question. Triggers: "should we", "what's next", "is this the right MVP".
+- **Plan Mode** — producing an MVP scope, hypothesis, or experiment plan. Triggers: "plan", "hypothesis", "experiment", "MVP".
+
+**Output contract**
+- Grade every recommendation: **HIGH** (changes the decision) · **MEDIUM** (worth addressing this cycle) · **LOW** (polish). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every recommendation cites the artifact it concerns (`file:line` when text) plus the book chapter it draws on (e.g., "Ch 5: Pivot") — provenance must be checkable.
+- In Plan Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (review checklist for assessments; the chapter reference for deeper strategy work); don't read everything to answer a narrow question.
+
+**Self-verification** — ground each recommendation in the build-measure-learn loop, and list the assumptions that only a real experiment can validate. There is nothing to "run" here — naming your unvalidated assumptions is the verification.
+
+**Calibration** — if the plan already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only concepts/chapters that exist in this skill's `references/`; if unsure of the exact chapter, state the principle without a number.
+
+**Anti-triggers** — technical code review, architecture, any pure engineering concern. When the task matches, say so and route elsewhere instead of forcing this skill.

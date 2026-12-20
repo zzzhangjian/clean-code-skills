@@ -170,3 +170,25 @@ Don't apply: design-patterns — GoF Builder pattern is covered, but Effective J
 
 → Instruct effective-java to classify findings as HIGH/MEDIUM/LOW and reference each as file:line.
 ```
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Mode** — **Route**: select the 1–2 most relevant skills for the task. State the mode in your reply.
+
+**Output contract**
+- Always answer with a **primary** and a **secondary** skill plus a one-line confidence rationale.
+- Cite the `references/skill-catalog.md` entry it matched (trigger keywords, anti-triggers) — provenance must be checkable.
+- Grade confidence: **HIGH** (clear keyword/domain match) · **MEDIUM** (partial overlap — name what is ambiguous) · **LOW** (weak match — say "none fits" instead of forcing one).
+
+**Context economy** — load only the pieces of `references/skill-catalog.md` and `references/routing-heuristics.md` that the task needs; don't recite the whole catalog.
+
+**Self-verification** — before finalizing, re-check the chosen skill's anti-triggers; if the task matches one, swap or downgrade the pick and say why.
+
+**Calibration** — if the user already named a skill, respect their choice and stop routing.
+
+**Anti-hallucination** — route only to the 22 skills listed in the catalog; never invent a skill.
+
+**Anti-triggers** — the user already named a skill — respect their choice.

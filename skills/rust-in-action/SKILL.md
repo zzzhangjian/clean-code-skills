@@ -57,7 +57,7 @@ For each issue, report:
 - **Location** in the code
 - **What's wrong** (the anti-pattern)
 - **How to fix it** (the idiomatic / systems-correct approach)
-- **Priority**: Critical (safety/UB/data corruption), Important (idiom/correctness), Suggestion (polish)
+- **Priority**: HIGH (safety/UB/data corruption), MEDIUM (idiom/correctness), LOW (polish)
 
 ### Step 4: Provide Fixed Code
 Offer a corrected version with comments explaining each change.
@@ -287,23 +287,47 @@ If code is already correct, say so. Only flag real issues. If the only things le
 
 ## Priority of Practices by Impact
 
-### Critical (Safety, Correctness, UB)
+### HIGH (Safety, Correctness, UB)
 - Ch 4: Borrow, don't clone — never move when a reference suffices
 - Ch 6: Choose the right smart pointer — `Rc` is not thread-safe; don't share across threads
 - Ch 6: Wrap `unsafe` in safe abstractions — document safety contracts with `// SAFETY:`
 - Ch 5/7: Explicit endianness — wrong byte order silently corrupts binary data
 - Ch 9: Use `Instant` for elapsed time — `SystemTime` can go backwards
 
-### Important (Idiom & Maintainability)
+### MEDIUM (Idiom & Maintainability)
 - Ch 3: Domain enums over stringly-typed state — invalid states should not compile
 - Ch 8: Wrap downstream errors in a domain error type with `From` impls
 - Ch 8: `impl Trait` over `dyn Trait` when types are homogeneous
 - Ch 10: `move` closures for threads — required when closure outlives the stack frame
 - Ch 10: `Arc::clone()` idiom — makes cheap pointer clone explicit
 
-### Suggestions (Systems Polish)
+### LOW (Systems Polish)
 - Ch 2: Size integer types to the protocol spec — `u8` for bytes, `u16` for ports
 - Ch 5: Named bit-mask constants — `const SIGN_BIT: u32 = 0x8000_0000`
 - Ch 7: `BufReader`/`BufWriter` for all file I/O — syscall batching
 - Ch 7: Checksums on binary writes — detect corruption on read
 - Ch 9: NTP epoch offset constant — `const NTP_UNIX_OFFSET: u64 = 2_208_988_800`
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing code. Triggers: "review", "audit", "what's wrong", "is this idiomatic".
+- **Write Mode** — producing new code or refactoring. Triggers: "write", "add", "implement", "rewrite".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book item or chapter it enforces (e.g., "Item 42") — provenance must be checkable.
+- In Write Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, run what you wrote or asserted: build, tests, or execute the extracted snippet, wherever an environment exists. State plainly what you could not run and why the claim still holds.
+
+**Calibration** — if the code already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — non-Rust code, day-to-day idiomatic Rust without a systems component (use programming-with-rust). When the task matches, say so and route elsewhere instead of forcing this skill.

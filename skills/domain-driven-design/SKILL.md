@@ -137,3 +137,27 @@ Produce a phased migration plan when users want to incrementally move toward DDD
 - **Bounded Contexts before tactical patterns.** Strategic boundaries matter more than Entity vs Value Object classification.
 - **Keep Aggregates small.** The most common DDD mistake is Aggregates that are too large.
 - For deeper reference, see `references/patterns-catalog.md` (generation) and `references/review-checklist.md` (review).
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing design. Triggers: "review this design", "is this model right", "assess the architecture".
+- **Design Mode** — producing or revising architecture and design decisions. Triggers: "design", "model", "decompose", "draft the architecture".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book chapter or pattern it enforces (e.g., "Ch 4: Aggregates") — provenance must be checkable.
+- In Design Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, re-walk the design against the failure modes the chapters warn about (consistency, coupling, failure handling). These artifacts can't be executed — list which assumptions remain unvalidated instead of presenting the design as proven.
+
+**Calibration** — if the design already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — simple CRUD without domain complexity, microservices infrastructure concerns, code-quality review. When the task matches, say so and route elsewhere instead of forcing this skill.

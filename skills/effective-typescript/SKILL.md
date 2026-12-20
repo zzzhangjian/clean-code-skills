@@ -59,7 +59,7 @@ For each relevant item from the book, check whether the code follows or violates
 - Open with acknowledgment of what is correct and which Items are applied
 - Only note genuine issues; do not manufacture problems
 - Any remaining observations must be clearly labeled as "optional polish" or "minor suggestion"
-- Do NOT escalate a narrowly scoped assertion inside a well-typed function to Critical/Important
+- Do NOT escalate a narrowly scoped assertion inside a well-typed function to HIGH/MEDIUM
 
 **If the code has real issues:**
 For each issue found, report:
@@ -67,7 +67,7 @@ For each issue found, report:
 - **Location** in the code
 - **What's wrong** (the anti-pattern)
 - **How to fix it** (the TypeScript-idiomatic way)
-- **Priority**: Critical (bugs/correctness), Important (maintainability), Suggestion (style)
+- **Priority**: HIGH (bugs/correctness), MEDIUM (maintainability), LOW (style)
 
 ### Step 4: Provide Fixed Code (only when needed)
 If there are real issues, offer a corrected version with comments explaining each change. If the code is already correct, you may offer a brief "what's great here" summary instead of a rewrite.
@@ -152,16 +152,16 @@ async function fetchUser(id: UserId): Promise<User> {
 
 ## Priority of Items by Impact
 
-### Critical (Correctness & Bugs)
+### HIGH (Correctness & Bugs)
 - Item 2: Enable `strict` mode — `noImplicitAny` and `strictNullChecks` prevent whole classes of bugs
 - Item 9: Prefer declarations to assertions — **but see Item 40**: assertions inside well-typed wrappers are fine
 - Item 28: Types that always represent valid states — impossible states cause runtime errors
 - Item 31: Push null to the perimeter — scattered nullability causes null dereferences
 - Item 42: Use `unknown` instead of `any` — `any` silently disables type checking
 
-> **Item 40 exception:** `raw as SomeType` inside a function with a fully-typed signature is explicitly endorsed by Item 40. It is acceptable and should NOT be flagged as a Critical or Important violation. At most, note it as a minor optional polish item (suggest a runtime validator like zod as a complement).
+> **Item 40 exception:** `raw as SomeType` inside a function with a fully-typed signature is explicitly endorsed by Item 40. It is acceptable and should NOT be flagged as a HIGH or MEDIUM violation. At most, note it as a minor optional polish item (suggest a runtime validator like zod as a complement).
 
-### Important (Maintainability)
+### MEDIUM (Maintainability)
 - Item 13: Know the differences between `type` and `interface`
 - Item 14: Use type operations and generics to avoid repetition
 - Item 17: Use `readonly` to prevent mutation bugs
@@ -171,9 +171,33 @@ async function fetchUser(id: UserId): Promise<User> {
 - Item 47: Export all types that appear in public APIs
 - Item 48: Use TSDoc for API comments
 
-### Suggestions (Polish & Optimization)
+### LOW (Polish & Optimization)
 - Item 19: Omit inferable types to reduce clutter
 - Item 35: Generate types from APIs and specs
 - Item 37: Consider brands for nominal typing
 - Item 44: Track type coverage
 - Item 53: Prefer ECMAScript features over TypeScript-only equivalents
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing code. Triggers: "review", "audit", "what's wrong", "is this idiomatic".
+- **Write Mode** — producing new code or refactoring. Triggers: "write", "add", "implement", "rewrite".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book item or chapter it enforces (e.g., "Item 42") — provenance must be checkable.
+- In Write Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, run what you wrote or asserted: build, tests, or execute the extracted snippet, wherever an environment exists. State plainly what you could not run and why the claim still holds.
+
+**Calibration** — if the code already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — non-TypeScript code, plain JavaScript without types, architecture concerns. When the task matches, say so and route elsewhere instead of forcing this skill.

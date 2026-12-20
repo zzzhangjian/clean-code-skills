@@ -180,7 +180,7 @@ When reviewing data pipelines, read `references/review-checklist.md` for the ful
 
 - If the pipeline already implements idempotency, incremental extraction, separation of concerns, retry logic, structured logging, and lineage tracking — say so explicitly and lead with praise.
 - **Do NOT manufacture problems** to appear thorough. If a pattern is correct, praise it. Only flag genuine gaps.
-- Frame truly optional improvements as "minor" or "nice-to-have," not "Critical" or "will cause real pain in production."
+- Frame truly optional improvements as "minor" or "nice-to-have," not "HIGH" or "will cause real pain in production."
 - A well-designed pipeline deserves a review that opens with "This is a well-designed pipeline" and highlights what it does right before any suggestions.
 
 **Specific patterns to recognize and praise when present:**
@@ -214,7 +214,7 @@ For each genuine issue found:
 - **Location**: where in the pipeline
 - **Problem**: what's wrong
 - **Fix**: recommended change with code/config snippet
-- **Severity**: Critical / High / Minor (only use Critical or High for real production risks)
+- **Severity**: HIGH / MEDIUM / LOW (only use HIGH or MEDIUM for real production risks)
 
 ## Recommendations
 Priority-ordered list. Frame genuinely minor items as "nice-to-have" or "minor."
@@ -254,3 +254,27 @@ If no significant issues exist, say so — a short list of minor suggestions is 
 - **Monitor proactively** — Don't wait for users to report stale data; alert on freshness, completeness, and accuracy
 - For deeper practice details, read `references/api_reference.md` before building pipelines.
 - For review checklists, read `references/review-checklist.md` before reviewing pipelines.
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing code. Triggers: "review", "audit", "what's wrong", "is this idiomatic".
+- **Write Mode** — producing new code or refactoring. Triggers: "write", "add", "implement", "rewrite".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book item or chapter it enforces (e.g., "Item 42") — provenance must be checkable.
+- In Write Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, run what you wrote or asserted: build, tests, or execute the extracted snippet, wherever an environment exists. State plainly what you could not run and why the claim still holds.
+
+**Calibration** — if the code already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — application code unrelated to data movement, real-time microservices. When the task matches, say so and route elsewhere instead of forcing this skill.

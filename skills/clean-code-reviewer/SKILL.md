@@ -34,9 +34,9 @@ Structure your review as:
 1. **Quick Summary** — What the code does, overall impression (1–3 sentences)
 2. **What's Good** — Acknowledge clean patterns already present (be specific, not generic)
 3. **Issues** — Organized by severity:
-   - 🔴 **Critical** — Fundamentally violates readability/maintainability, likely to cause bugs or confusion
-   - 🟡 **Improvement** — Meaningful quality gains, should be addressed
-   - 🟢 **Suggestion** — Nice-to-have refinements
+   - 🔴 **HIGH** — Fundamentally violates readability/maintainability, likely to cause bugs or confusion
+   - 🟡 **MEDIUM** — Meaningful quality gains, should be addressed
+   - 🟢 **LOW** — Nice-to-have refinements
 4. **Refactored Example** — Show a rewritten version of the most impactful section (not the whole file unless it's short). Include brief comments explaining *why* each change was made.
 
 For each issue, reference the specific heuristic code when applicable (e.g., "G20: Function Names Should Say What They Do" or "N1: Choose Descriptive Names"). This helps developers look up the principle in the book.
@@ -323,7 +323,7 @@ You are helping a developer incrementally migrate a legacy codebase toward Clean
 ### Step 1 — Inventory
 
 List every smell found, tagged with:
-- Severity: 🔴 Critical / 🟡 Important / 🟢 Suggestion
+- Severity: 🔴 HIGH / 🟡 MEDIUM / 🟢 LOW
 - Heuristic code (e.g., G5, N1, F3)
 - Location (class/method name)
 
@@ -420,3 +420,27 @@ Output: Architecture diff showing before/after with integration points.
 ### Phase 4 — Architecture (planned, requires test coverage first)
 - [ ] Replace error code returns in `FileProcessor` with typed exceptions
 ```
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing code. Triggers: "review", "audit", "what's wrong", "is this idiomatic".
+- **Write Mode** — producing new code or refactoring. Triggers: "write", "add", "implement", "rewrite".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book item or chapter it enforces (e.g., "Item 42") — provenance must be checkable.
+- In Write Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, run what you wrote or asserted: build, tests, or execute the extracted snippet, wherever an environment exists. State plainly what you could not run and why the claim still holds.
+
+**Calibration** — if the code already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — architecture design (too high-level), language-specific idioms — use the language skill for those. When the task matches, say so and route elsewhere instead of forcing this skill.

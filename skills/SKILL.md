@@ -69,6 +69,10 @@ anti-triggers，杜绝跨域技能误触发。
    与书籍章节/条目。
 5. **尊重 anti-triggers。** 每个技能都写明自己不覆盖什么；跨域使用只会
    产生噪音，不是洞见。
+6. **读技能末尾的 `Agent Working Agreement`。** 每个技能文件都以该章节
+   收尾——上述约定在该技能上的绑定（模式、分级、`file:line` 引用、上下文
+   按需加载、自我验证、anti-triggers）。与本文件冲突时，以更具体的技能
+   文件为准。
 
 ## 选择能力
 
@@ -144,7 +148,8 @@ anti-triggers，杜绝跨域技能误触发。
 - `list`、`info`、`demo`、`agents`、`rules`、`profiles`——浏览技能库
 
 > 注：本文件是目录的能力指南与清单——CLI 与安装器只把 `skills/` 的子目录
-> 视为技能。
+> 视为技能。用 `cp -r skills/* …` 手动批量安装时也请删除拷贝产物中的本
+> 文件，以免 `.claude/skills/` 根部出现游离的 `SKILL.md` 干扰技能加载。
 
 ## 安装
 

@@ -5,6 +5,32 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.11.0] - 2026-12-19
+
+First release as the `zzzhangjian/clean-code-skills` fork, continuing from upstream [booklib-ai/skills](https://github.com/booklib-ai/skills) v1.10.0. Full lineage in the [Prior Art & History](./README.md#credits--history) section of the README.
+
+### Added
+- **Fork identity** — Renamed to `zzzhangjian/clean-code-skills`; install via `npx github:zzzhangjian/clean-code-skills`, with README badges, links, and all five language READMEs updated
+- **Prior Art & History** — README section with timestamped milestones and credit to the upstream authors
+- **`skills/SKILL.md` capability guide** — Manifest of all 22 skills and how agents should load them
+- **AI-coding-paradigm contract** — every skill now ends with an "Agent Working Agreement" section binding the shared agent contract per skill: Review/Write modes with trigger phrases, HIGH/MEDIUM/LOW findings, `file:line` + book-item citations, context economy (load only needed references), self-verification loops, calibration-first, anti-hallucination, and per-skill anti-triggers
+- **Leaner skill tree** — `skills/` reduced from 244 to 165 files with no loss of quality:
+  - `examples/before.md` + `examples/after.md` merged into a single `examples/before-after.md` (`## Before` / `## After` sections) per skill
+  - Removed 23 stray `.DS_Store` files, 14 empty `assets/example_asset.txt` placeholders (and their empty `assets/` dirs), 13 empty `scripts/example.py` scaffolds, and 7 orphan `references/api_reference.md` files (5 empty, 1 template placeholder, 1 redundant with `skill-router`'s `skill-catalog.md`)
+
+### Changed
+- **Unified severity taxonomy** — legacy Critical/Important/Suggestion and Critical/High/Minor vocabularies in 13 skills mapped to HIGH/MEDIUM/LOW, matching the capability guide and skill-router
+- **CLI (`bin/skills.js`)** — `check` and `demo` read the new single-file example layout and still accept the older `before.md` + `after.md` pair; missing sections are reported precisely
+- **Docs** — `CONTRIBUTING.md`, `CLAUDE.md`, and all READMEs updated for the merged example layout; the PR checklist now requires `examples/before-after.md`
+
+### Removed
+- Placeholder `assets/` directories and empty scaffold scripts from all skills
+
+### Fixed
+- `.gitignore` now covers `.DS_Store`
+
+All 22 skills still pass `check --all` (21 Platinum, 1 Gold), and `add --all` installs cleanly.
+
 ## [1.10.0] - 2026-03-28
 
 ### Added

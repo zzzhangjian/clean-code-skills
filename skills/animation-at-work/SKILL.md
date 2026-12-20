@@ -248,7 +248,7 @@ When code already does these well, **explicitly acknowledge them** in your revie
 **Not every review needs problems.** When code is well-designed:
 
 1. Lead with genuine praise for what's done correctly — be specific about which patterns are good and why
-2. If you suggest improvements, frame them explicitly as "minor optional improvements" or "polish ideas" — do not label them 🔴 Critical or High unless they are genuine accessibility or performance regressions
+2. If you suggest improvements, frame them explicitly as "minor optional improvements" or "polish ideas" — do not label them HIGH or MEDIUM unless they are genuine accessibility or performance regressions
 3. Do not manufacture issues to appear thorough; a short, positive review of good code is more valuable than a padded list of nitpicks
 4. The summary paragraph should reflect the overall quality honestly — if it's well-crafted, say so directly
 
@@ -265,3 +265,27 @@ When code already does these well, **explicitly acknowledge them** in your revie
 - **Test on real devices** — Animations that work on your MacBook may jank on budget phones
 - For detailed API reference, read `references/api_reference.md`
 - For review checklists, read `references/review-checklist.md`
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing UI/chart/motion. Triggers: "review this UI/chart/animation", "what's off", "declutter".
+- **Improve Mode** — proposing or writing the fix. Triggers: "fix", "improve", "redesign", "declutter".
+
+**Output contract**
+- Grade every finding: **HIGH** (accessibility, performance, perceptual correctness) · **MEDIUM** (hierarchy, clarity, design-consistency) · **LOW** (taste, polish). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book chapter or principle it enforces (e.g., "Ch 1: easing") — provenance must be checkable.
+- In Improve Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, simulate what you can: walk the transition against frame budgets, the chart against the declutter checklist. Explicitly list what needs human eyes (actual rendering, color, motion feel) rather than claiming visual certainty.
+
+**Calibration** — if the UI/chart/motion already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — backend code, data processing, non-visual concerns. When the task matches, say so and route elsewhere instead of forcing this skill.

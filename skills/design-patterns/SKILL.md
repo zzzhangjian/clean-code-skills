@@ -266,3 +266,27 @@ Priority-ordered list from most critical to nice-to-have.
   using them. Apply when there's a demonstrated need.
 - For deeper pattern details, read `references/patterns-catalog.md` before generating code.
 - For review checklists, read `references/review-checklist.md` before reviewing code.
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing design. Triggers: "review this design", "is this model right", "assess the architecture".
+- **Design Mode** — producing or revising architecture and design decisions. Triggers: "design", "model", "decompose", "draft the architecture".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book chapter or pattern it enforces (e.g., "Ch 4: Aggregates") — provenance must be checkable.
+- In Design Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, re-walk the design against the failure modes the chapters warn about (consistency, coupling, failure handling). These artifacts can't be executed — list which assumptions remain unvalidated instead of presenting the design as proven.
+
+**Calibration** — if the design already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — functional programming (patterns apply differently there), microservices decomposition. When the task matches, say so and route elsewhere instead of forcing this skill.

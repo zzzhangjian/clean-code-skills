@@ -78,7 +78,7 @@ For each issue found, report:
 - **Location** in the code
 - **What's wrong** (the anti-pattern)
 - **How to fix it** (the Pythonic way)
-- **Priority**: Critical (bugs/correctness), Important (maintainability), Suggestion (style)
+- **Priority**: HIGH (bugs/correctness), MEDIUM (maintainability), LOW (style)
 
 ### Step 6: Provide Fixed Code
 Offer a corrected version of the code with all issues addressed, with comments explaining each change.
@@ -196,7 +196,7 @@ class MyClass:
 
 When time is limited, focus on these highest-impact items first:
 
-### Critical (Correctness & Bugs)
+### HIGH (Correctness & Bugs)
 - Item 20: Raise exceptions instead of returning None
 - Item 53: Use threads for I/O only, not parallelism
 - Item 54: Use Lock to prevent data races
@@ -204,7 +204,7 @@ When time is limited, focus on these highest-impact items first:
 - Item 65: Use try/except/else/finally correctly
 - Item 73: Use datetime instead of time module for timezone handling
 
-### Important (Maintainability)
+### MEDIUM (Maintainability)
 - Item 1: Follow PEP 8 style
 - Item 4: Use f-strings
 - Item 19: Never unpack more than 3 variables
@@ -216,7 +216,7 @@ When time is limited, focus on these highest-impact items first:
 - Item 66: Use `@contextmanager` for reusable resource management patterns
 - Item 84: Write docstrings for all public APIs
 
-### Suggestions (Polish & Optimization)
+### LOW (Polish & Optimization)
 - Item 7: Use enumerate instead of range
 - Item 8: Use zip for parallel iteration
 - Item 10: Use walrus operator to reduce repetition
@@ -241,3 +241,27 @@ When the submitted code is already idiomatic and well-structured, the review mus
 3. **Do not invent problems.** If something is genuinely fine, do not flag it as an issue.
 4. **Clearly label any suggestion as optional** — use language like "minor suggestion", "stylistic alternative", or "optional improvement", never "issue" or "problem".
 5. **Keep the tone positive** — the goal is to affirm and explain why the patterns are good, not to find fault.
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing code. Triggers: "review", "audit", "what's wrong", "is this idiomatic".
+- **Write Mode** — producing new code or refactoring. Triggers: "write", "add", "implement", "rewrite".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book item or chapter it enforces (e.g., "Item 42") — provenance must be checkable.
+- In Write Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, run what you wrote or asserted: build, tests, or execute the extracted snippet, wherever an environment exists. State plainly what you could not run and why the claim still holds.
+
+**Calibration** — if the code already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — non-Python code, async Python (use using-asyncio-python). When the task matches, say so and route elsewhere instead of forcing this skill.

@@ -54,13 +54,13 @@ For each real issue, report:
 - **Location** in the code
 - **What's wrong** (the anti-pattern)
 - **How to fix it** (the idiomatic Rust approach)
-- **Priority**: Critical (safety/correctness), Important (idiom/maintainability), Suggestion (polish)
+- **Priority**: HIGH (safety/correctness), MEDIUM (idiom/maintainability), LOW (polish)
 
 **Priority calibration:**
-- Implementing `Default` alongside a `new()` constructor is a **Suggestion** (polish), not Important. It is a minor note, not a real issue.
-- `Mutex` vs `RwLock` is a **Suggestion** when the existing `Mutex` is correct.
-- Returning `&str` instead of `String` from a trait method is a **Suggestion** when `String` works fine.
-- Never elevate suggestions to Important or Critical just to have something to say.
+- Implementing `Default` alongside a `new()` constructor is a **LOW** (polish), not MEDIUM. It is a minor note, not a real issue.
+- `Mutex` vs `RwLock` is a **LOW** when the existing `Mutex` is correct.
+- Returning `&str` instead of `String` from a trait method is a **LOW** when `String` works fine.
+- Never elevate LOW notes to MEDIUM or HIGH just to have something to say.
 - When code is already idiomatic, **limit suggestions to at most one minor polish note** (e.g., `Default`). Do not pile on additional suggestions like deriving `Clone` for structs that don't need it, adding `Default` to every type, or noting `RwLock` as an option. One suggestion maximum keeps the review signal clear.
 
 ### Step 4: Provide Fixed Code
@@ -177,13 +177,13 @@ pub enum Role {
 
 ## Priority of Practices by Impact
 
-### Critical (Safety & Correctness)
+### HIGH (Safety & Correctness)
 - Ch 8: Understand ownership — moving vs borrowing, no use-after-move
 - Ch 10: One mutable borrow OR many immutable borrows — never both
 - Ch 12: Never `.unwrap()` in production; use `Result` and `?`
 - Ch 19: Always protect shared mutable state with `Mutex` or `RwLock`
 
-### Important (Idiom & Maintainability)
+### MEDIUM (Idiom & Maintainability)
 - Ch 4: Prefer `&str` params over `String`
 - Ch 9: Rely on lifetime elision; annotate only when required
 - Ch 12: Custom error types for public APIs
@@ -191,8 +191,32 @@ pub enum Role {
 - Ch 15: Exhaustive `match`; use `if let` for single-arm cases
 - Ch 17: Derive/implement standard traits (`Debug`, `Display`, `From`)
 
-### Suggestions (Polish)
+### LOW (Polish)
 - Ch 6: Use iterator adapters (`map`, `filter`, `flat_map`) over manual loops
 - Ch 16: Use closures with `move` when capturing environment across thread boundaries
 - Ch 20: Prefer stack allocation; use `Box` only when size is unknown at compile time
 - Ch 21: Use `derive` macros before writing manual `impl` blocks
+---
+
+## Agent Working Agreement
+
+How this skill runs inside an AI coding agent. The shared contract lives in `skills/SKILL.md`; this section binds it to this skill.
+
+**Modes** — name the mode you are in when you respond:
+- **Review Mode** — assessing existing code. Triggers: "review", "audit", "what's wrong", "is this idiomatic".
+- **Write Mode** — producing new code or refactoring. Triggers: "write", "add", "implement", "rewrite".
+
+**Output contract**
+- Grade every finding: **HIGH** (correctness, security, data loss) · **MEDIUM** (design, maintainability) · **LOW** (style, naming). No ungraded opinions; never inflate LOW notes to look thorough.
+- Every finding cites `file:line` plus the book item or chapter it enforces (e.g., "Item 42") — provenance must be checkable.
+- In Write Mode, end by listing what you deliberately did NOT cover.
+
+**Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
+
+**Self-verification** — before claiming done, run what you wrote or asserted: build, tests, or execute the extracted snippet, wherever an environment exists. State plainly what you could not run and why the claim still holds.
+
+**Calibration** — if the code already follows the book's practices, say so plainly and stop. Don't manufacture findings.
+
+**Anti-hallucination** — cite only chapters/patterns that exist in this skill's `references/`; if unsure of the exact item number, state the principle without a number.
+
+**Anti-triggers** — non-Rust code, architecture concerns, domain modeling. When the task matches, say so and route elsewhere instead of forcing this skill.
