@@ -181,7 +181,7 @@ zzzhangjian/clean-code-skills/
 # 1. 既存スキルをテンプレートとしてコピー
 cp -r skills/clean-code-reviewer skills/your-book-name
 
-# 2. SKILL.md、examples/before.md、examples/after.md、evals/evals.json を編集
+# 2. SKILL.md、examples/before-after.md、evals/evals.json を編集
 
 # 3. 検証
 npx github:zzzhangjian/clean-code-skills check your-book-name

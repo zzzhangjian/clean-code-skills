@@ -247,7 +247,7 @@ If you've read a book that belongs here, open a PR:
 # 1. Scaffold a new skill
 cp -r skills/clean-code-reviewer skills/your-book-name
 
-# 2. Edit SKILL.md, examples/before.md, examples/after.md, evals/evals.json
+# 2. Edit SKILL.md, examples/before-after.md, evals/evals.json
 
 # 3. Validate
 npx github:zzzhangjian/clean-code-skills check your-book-name

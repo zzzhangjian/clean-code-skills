@@ -17,8 +17,7 @@ A skill is worth adding when the source book:
 skills/skill-name/
 ├── SKILL.md          # Required
 ├── examples/
-│   ├── before.md     # Code or artifact before applying the skill
-│   └── after.md      # The improved version
+│   └── before-after.md  # "## Before" / "## After" — one example, before and after applying the skill
 └── evals/
     └── evals.json    # Test cases
 ```
@@ -65,10 +64,9 @@ You are an expert in [domain] grounded in [Book Title] by [Author].
 
 ### 3. Add before/after examples
 
-`examples/before.md` — code or artifact that violates the book's principles.
-`examples/after.md` — the same thing improved by applying the skill.
+`examples/before-after.md` — one file with a `## Before` section (code or artifact that violates the book's principles) followed by an `## After` section (the same thing improved by applying the skill).
 
-These power the `npx github:zzzhangjian/clean-code-skills demo <name>` command.
+These power the `npx github:zzzhangjian/clean-code-skills demo <name>` command. The older `examples/before.md` + `examples/after.md` pair is still accepted by `check` and `demo`, but new skills should use the single file.
 
 ### 4. Add evals
 
@@ -132,7 +130,7 @@ PR checklist:
 - [ ] Folder name matches `name` in SKILL.md
 - [ ] `description` is under 1024 characters
 - [ ] SKILL.md is under 500 lines
-- [ ] `examples/before.md` and `examples/after.md` exist
+- [ ] `examples/before-after.md` exists with `## Before` and `## After` sections
 - [ ] `evals/evals.json` has at least 3 test cases
 - [ ] `evals/results.json` committed (run `npx github:zzzhangjian/clean-code-skills eval <name>`)
 - [ ] Pass rate ≥ 80% and delta ≥ 20pp in results.json

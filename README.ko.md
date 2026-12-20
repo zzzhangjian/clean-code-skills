@@ -181,7 +181,7 @@ zzzhangjian/clean-code-skills/
 # 1. 기존 스킬을 템플릿으로 복사
 cp -r skills/clean-code-reviewer skills/your-book-name
 
-# 2. SKILL.md, examples/before.md, examples/after.md, evals/evals.json 편집
+# 2. SKILL.md, examples/before-after.md, evals/evals.json 편집
 
 # 3. 검증
 npx github:zzzhangjian/clean-code-skills check your-book-name

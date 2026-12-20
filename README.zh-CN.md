@@ -181,7 +181,7 @@ zzzhangjian/clean-code-skills/
 # 1. 基于现有技能创建新技能
 cp -r skills/clean-code-reviewer skills/your-book-name
 
-# 2. 编辑 SKILL.md、examples/before.md、examples/after.md、evals/evals.json
+# 2. 编辑 SKILL.md、examples/before-after.md、evals/evals.json
 
 # 3. 验证
 npx github:zzzhangjian/clean-code-skills check your-book-name

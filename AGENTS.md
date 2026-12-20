@@ -153,8 +153,9 @@ Skills go to `.claude/skills/`. In Windsurf's Cascade mode, reference a skill by
 # Single skill to any path
 cp -r skills/effective-kotlin /path/to/.claude/skills/
 
-# All skills
+# All skills — skills/SKILL.md is a manifest, not a skill; delete the stray copy
 cp -r skills/* /path/to/.claude/skills/
+rm /path/to/.claude/skills/SKILL.md
 ```
 
 Any agent that reads `.claude/skills/` picks them up automatically.

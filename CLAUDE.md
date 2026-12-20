@@ -42,7 +42,7 @@ skills/
 ├── SKILL.md             # Capability guide + manifest of all 22 skills
 ├── <skill-name>/
 │   ├── SKILL.md          # Required — instructions + YAML frontmatter
-│   ├── examples/         # before.md and after.md
+│   ├── examples/         # before-after.md (## Before / ## After)
 │   ├── references/       # Deep reference material
 │   ├── scripts/          # Executable Python/Bash scripts
 │   └── evals/            # evals.json test cases

@@ -181,7 +181,7 @@ Se você leu um livro que merece estar aqui, abra um PR:
 # 1. Copie uma skill existente como template
 cp -r skills/clean-code-reviewer skills/your-book-name
 
-# 2. Edite SKILL.md, examples/before.md, examples/after.md, evals/evals.json
+# 2. Edite SKILL.md, examples/before-after.md, evals/evals.json
 
 # 3. Valide
 npx github:zzzhangjian/clean-code-skills check your-book-name

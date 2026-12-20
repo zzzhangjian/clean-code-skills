@@ -120,6 +120,53 @@ function getSkillMdContent(skillName) {
   return fs.readFileSync(path.join(skillsRoot, skillName, 'SKILL.md'), 'utf8');
 }
 
+// Splits examples/before-after.md at its "## After" heading. Headings inside
+// code fences are ignored; the "## Before" / "## After" lines stay in their
+// section so descriptive suffixes (e.g. "## Before: Unrouted Code Review") survive.
+function splitExample(text) {
+  const before = [], after = [];
+  let current = before, inFence = false, marker = null;
+  for (const line of text.split('\n')) {
+    const fence = line.match(/^\s*(`{3,}|~{3,})/);
+    if (fence) {
+      if (!inFence) { inFence = true; marker = fence[1][0]; }
+      else if (fence[1][0] === marker) { inFence = false; marker = null; }
+    } else if (!inFence && /^##\s+After\b/i.test(line)) {
+      current = after;
+    } else if (!inFence && before.length === 0 && current === before && /^#\s/.test(line)) {
+      continue; // file title ("# Before / After") is not part of the example
+    }
+    current.push(line);
+  }
+  return { before: before.join('\n').trim(), after: after.join('\n').trim() };
+}
+
+// Examples live in a single examples/before-after.md. The older
+// examples/before.md + examples/after.md pair is still accepted.
+// Returns { beforeFile, afterFile, before, after, missing }; a side with no
+// content is null so checkSkill can report exactly what is absent.
+function readExample(skillName) {
+  const exDir = path.join(skillsRoot, skillName, 'examples');
+  const merged = path.join(exDir, 'before-after.md');
+  if (fs.existsSync(merged)) {
+    const file = 'examples/before-after.md';
+    const { before, after } = splitExample(fs.readFileSync(merged, 'utf8'));
+    return {
+      beforeFile: file, afterFile: file,
+      before: before || null, after: after || null,
+      missing: `${file} needs "## Before" and "## After" sections`,
+    };
+  }
+  const beforePath = path.join(exDir, 'before.md');
+  const afterPath  = path.join(exDir, 'after.md');
+  return {
+    beforeFile: 'examples/before.md', afterFile: 'examples/after.md',
+    before: fs.existsSync(beforePath) ? fs.readFileSync(beforePath, 'utf8').trim() : null,
+    after:  fs.existsSync(afterPath)  ? fs.readFileSync(afterPath, 'utf8').trim()  : null,
+    missing: 'examples/before-after.md missing (or the older examples/before.md + after.md)',
+  };
+}
+
 function getAvailableSkills() {
   return fs.readdirSync(skillsRoot)
     .filter(name => {
@@ -418,15 +465,17 @@ function checkSkill(skillName) {
     : fail('bronze', 'body too thin — add actionable step-by-step instructions'));
 
   // ── Silver ──────────────────────────────────────────────────────────────────
-  for (const [file, label] of [['before.md', 'examples/before.md'], ['after.md', 'examples/after.md']]) {
-    const p = path.join(skillDir, 'examples', file);
-    if (!fs.existsSync(p)) {
-      checks.push(fail('silver', `${label} missing`));
+  const example = readExample(skillName);
+  for (const side of ['before', 'after']) {
+    const body = example[side];
+    const file = example[`${side}File`];
+    if (!body) {
+      checks.push(fail('silver', `${side} example missing — ${example.missing}`));
     } else {
-      const n = fs.readFileSync(p, 'utf8').split('\n').length;
+      const n = body.split('\n').length;
       checks.push(n >= 10
-        ? pass('silver', `${label} (${n} lines)`)
-        : fail('silver', `${label} too short: ${n} lines (need 10+)`));
+        ? pass('silver', `${file} — ${side} (${n} lines)`)
+        : fail('silver', `${file} ${side} too short: ${n} lines (need 10+)`));
     }
   }
 
@@ -949,22 +998,19 @@ async function main() {
         console.error(c.red(`✗ "${skillName}" not found.`) + ' Run ' + c.cyan('skills list') + ' to see available skills.');
         process.exit(1);
       }
-      const beforePath = path.join(skillsRoot, skillName, 'examples', 'before.md');
-      const afterPath  = path.join(skillsRoot, skillName, 'examples', 'after.md');
-      if (!fs.existsSync(beforePath) || !fs.existsSync(afterPath)) {
+      const example = readExample(skillName);
+      if (!example.before || !example.after) {
         console.log(c.yellow(`  No demo available for "${skillName}" yet.`));
         console.log(c.dim(`  Try: skills info ${skillName}\n`));
         process.exit(0);
       }
-      const before = fs.readFileSync(beforePath, 'utf8').trim();
-      const after  = fs.readFileSync(afterPath, 'utf8').trim();
       console.log('');
       console.log(c.bold(`  ${skillName}`) + c.dim(' — before/after example'));
       console.log('  ' + c.line(60));
       console.log('\n' + c.bold(c.yellow('  BEFORE')) + '\n');
-      before.split('\n').forEach(l => console.log('  ' + l));
+      example.before.split('\n').forEach(l => console.log('  ' + l));
       console.log('\n' + c.bold(c.green('  AFTER')) + '\n');
-      after.split('\n').forEach(l => console.log('  ' + l));
+      example.after.split('\n').forEach(l => console.log('  ' + l));
       console.log(c.dim(`\n  Install: skills add ${skillName}\n`));
       break;
     }
