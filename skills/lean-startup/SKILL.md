@@ -264,9 +264,19 @@ How this skill runs inside an AI coding agent. The shared contract lives in `ski
 - Every recommendation cites the artifact it concerns (`file:line` when text) plus the book chapter it draws on (e.g., "Ch 5: Pivot") — provenance must be checkable.
 - In Plan Mode, end by listing what you deliberately did NOT cover.
 
+**Gate tiers** — a grade carries a disposition: **Floor = HIGH** — decision-breaking risks; the plan is not real until they are addressed or explicitly accepted on the record · **Reflex = MEDIUM** — the book's defaults; follow them, or deviate **on the record** with a one-line reason in the plan · **Finish = LOW** — presentation polish; note it, never blocks.
+
 **Context economy** — load only the `references/` files this task needs (review checklist for assessments; the chapter reference for deeper strategy work); don't read everything to answer a narrow question.
 
 **Self-verification** — ground each recommendation in the build-measure-learn loop, and list the assumptions that only a real experiment can validate. There is nothing to "run" here — naming your unvalidated assumptions is the verification.
+
+**Cold self-review** — re-read the plan cold against this skill's review checklist before handing it over. Address every open Floor risk; answer every Reflex and Finish one. Budget it: one batched check, one fix pass, at most one confirming round. A fabricated pass is itself a defect — never claim an analysis you did not do.
+
+**Tells** — the model-default patterns this skill watches for; check them first in Review Mode, never fall into them in Write Mode:
+- Vanity metrics (page views, downloads) presented as validated learning
+- Building the full product before testing the riskiest assumption
+- "Launch and see" instead of a falsifiable hypothesis with a metric
+- Pivot-or-persevere calls made without cohort data
 
 **Calibration** — if the plan already follows the book's practices, say so plainly and stop. Don't manufacture findings.
 

@@ -322,9 +322,21 @@ How this skill runs inside an AI coding agent. The shared contract lives in `ski
 - Every finding cites `file:line` plus the book item or chapter it enforces (e.g., "Item 42") — provenance must be checkable.
 - In Write Mode, end by listing what you deliberately did NOT cover.
 
+**Gate tiers** — a grade carries a disposition: **Floor = HIGH** — never waived; the work does not ship until fixed · **Reflex = MEDIUM** — the default a model falls into; fix it, or deviate **on the record**: a one-line comment at the change site — `// deviates from Item 17: <reason>` · **Finish = LOW** — answer or note it; it never blocks a hand-off.
+
 **Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
 
 **Self-verification** — before claiming done, run what you wrote or asserted: build, tests, or execute the extracted snippet, wherever an environment exists. State plainly what you could not run and why the claim still holds.
+
+**Cold self-review** — your Review Mode gets the last word on your own Write output: re-read your diff cold against this skill's review checklist before handing over. Fix every open Floor finding; fix or waive every Reflex one on the record. Budget it: one batched check, one fix pass, at most one confirming round. A fabricated pass is itself a defect — never claim a check you did not run.
+
+**Surface inventory** — before rewriting or refactoring, inventory the public surface to preserve (exports, signatures, routes, endpoints, behaviors); after, verify each one still exists. An intentional drop is recorded at the change site with a one-line reason, never silent.
+
+**Tells** — the model-default patterns this skill watches for; check them first in Review Mode, never fall into them in Write Mode:
+- Endianness-blind parsing of bytes, file formats, or wire protocols (Ch 10-11)
+- Hot-path data on the heap where the stack belongs (Ch 6, memory)
+- Per-byte allocation in parse loops instead of buffered reads
+- Overflow-casual integer math on sizes and offsets (`usize` wrap-around)
 
 **Calibration** — if the code already follows the book's practices, say so plainly and stop. Don't manufacture findings.
 

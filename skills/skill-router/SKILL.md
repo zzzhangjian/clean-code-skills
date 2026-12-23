@@ -183,9 +183,19 @@ How this skill runs inside an AI coding agent. The shared contract lives in `ski
 - Cite the `references/skill-catalog.md` entry it matched (trigger keywords, anti-triggers) — provenance must be checkable.
 - Grade confidence: **HIGH** (clear keyword/domain match) · **MEDIUM** (partial overlap — name what is ambiguous) · **LOW** (weak match — say "none fits" instead of forcing one).
 
+**Gate tiers** — a confidence grade carries a disposition: **Floor = HIGH** — never route to a skill whose anti-trigger matches the task; say "none fits" instead · **Reflex = MEDIUM** — ambiguous overlap between two skills; the pick may stand, but the ambiguity is named in the reply · **Finish = LOW** — answer formatting; never blocks.
+
 **Context economy** — load only the pieces of `references/skill-catalog.md` and `references/routing-heuristics.md` that the task needs; don't recite the whole catalog.
 
 **Self-verification** — before finalizing, re-check the chosen skill's anti-triggers; if the task matches one, swap or downgrade the pick and say why.
+
+**Cold self-review** — re-check the pick cold against the catalog entry (trigger keywords and anti-triggers) before answering. A fabricated pass is itself a defect — never claim a rule check you did not do.
+
+**Tells** — the model-default patterns this skill watches for; check them first in Review Mode, never fall into them in Write Mode:
+- Routing to a skill whose anti-trigger matches the task (the catalog forbids it)
+- Two same-altitude picks presented as co-primary without framing (data-intensive vs system-design-interview)
+- Re-routing when the user already named a skill (calibration rule)
+- A skill invented outside the 22-skill catalog
 
 **Calibration** — if the user already named a skill, respect their choice and stop routing.
 

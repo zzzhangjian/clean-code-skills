@@ -280,9 +280,21 @@ How this skill runs inside an AI coding agent. The shared contract lives in `ski
 - Every finding cites `file:line` plus the book chapter or principle it enforces (e.g., "Ch 1: easing") — provenance must be checkable.
 - In Improve Mode, end by listing what you deliberately did NOT cover.
 
+**Gate tiers** — a grade carries a disposition: **Floor = HIGH** — accessibility and perceptual correctness; never waived · **Reflex = MEDIUM** — the book's default; follow it, or deviate **on the record**: name Ch 1 and the reason in one line in the deliverable · **Finish = LOW** — taste and polish; note it, never blocks.
+
 **Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
 
 **Self-verification** — before claiming done, simulate what you can: walk the transition against frame budgets, the chart against the declutter checklist. Explicitly list what needs human eyes (actual rendering, color, motion feel) rather than claiming visual certainty.
+
+**Cold self-review** — re-read your recommendation cold against this skill's review checklist before handing it over. Fix every open Floor finding; fix or waive every Reflex one on the record. Budget it: one batched check, one fix pass, at most one confirming round. A fabricated pass is itself a defect — never claim an evaluation you did not make.
+
+**Surface inventory** — before recommending a redesign, inventory what exists (sections, controls, states, real content); the advice must not silently drop content or function — any proposed removal is called out explicitly.
+
+**Tells** — the model-default patterns this skill watches for; check them first in Review Mode, never fall into them in Write Mode:
+- `linear` easing on UI motion (Ch 1: continuous motion only)
+- Animating `width`/`height`/`top`/`left` instead of `transform`/`opacity` (Ch 3)
+- 1-1.5s default durations; no stagger on grouped elements
+- Missing `prefers-reduced-motion` fallback (Floor: accessibility)
 
 **Calibration** — if the UI/chart/motion already follows the book's practices, say so plainly and stop. Don't manufacture findings.
 

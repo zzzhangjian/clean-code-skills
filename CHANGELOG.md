@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.12.0] - 2026-12-23
+
+Mechanics adapted from [Nutlope/hallmark](https://github.com/Nutlope/hallmark), applied to book-grounded skills.
+
+### Added
+- **Gate tiers** — every skill's Agent Working Agreement now carries Floor/Reflex/Finish dispositions bound to HIGH/MEDIUM/LOW: Floor (HIGH) is never waived and blocks a hand-off; Reflex (MEDIUM) is the default a model falls into — fix it, or deviate **on the record** with a one-line `// deviates from Item N: <reason>` at the change site; Finish (LOW) is answered, never blocking
+- **Cold self-review** — Write Mode output is re-read cold against the skill's own review checklist before hand-over, under a verification budget (one batched check, one fix pass, at most one confirming round) and an explicit anti-fabrication rule: never claim a check you did not run
+- **Surface inventory** — before rewriting/refactoring (code skills), structural proposals (arch), or redesign advice (visual), the public surface / contracts / existing content is inventoried first; intentional drops are recorded with a reason, never silent
+- **Per-skill Tells** — 22 model-default pattern catalogs (3-5 each), grounded in each book's own items and heuristic codes; checked first in Review Mode, never fallen into in Write Mode
+
+### Changed
+- `skills/SKILL.md` capability guide binds the new mechanics into its working-agreement note; package version bumped to 1.12.0
+
+All 22 skills still pass `check --all` (21 Platinum, 1 Gold).
+
 ## [1.11.0] - 2026-12-19
 
 First release as the `zzzhangjian/clean-code-skills` fork, continuing from upstream [booklib-ai/skills](https://github.com/booklib-ai/skills) v1.10.0. Full lineage in the [Prior Art & History](./README.md#credits--history) section of the README.

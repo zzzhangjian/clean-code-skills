@@ -255,9 +255,21 @@ How this skill runs inside an AI coding agent. The shared contract lives in `ski
 - Every finding cites `file:line` plus the book chapter or pattern it enforces (e.g., "Ch 4: Aggregates") — provenance must be checkable.
 - In Design Mode, end by listing what you deliberately did NOT cover.
 
+**Gate tiers** — a grade carries a disposition: **Floor = HIGH** — never waived; the design is not final until fixed · **Reflex = MEDIUM** — the book's default; follow it, or deviate **on the record**: name Ch 4 and the reason in one line where the decision is written · **Finish = LOW** — answer or note it; it never blocks.
+
 **Context economy** — load only the `references/` files this task needs (the review checklist for reviews; the catalog for deep dives; the chapter reference for targeted topics). Don't read everything to answer a narrow question.
 
 **Self-verification** — before claiming done, re-walk the design against the failure modes the chapters warn about (consistency, coupling, failure handling). These artifacts can't be executed — list which assumptions remain unvalidated instead of presenting the design as proven.
+
+**Cold self-review** — re-read the design cold against this skill's review checklist before handing it over. Fix every open Floor finding; fix or waive every Reflex one on the record. Budget it: one batched check, one fix pass, at most one confirming round. A fabricated pass is itself a defect — never claim a validation you did not do.
+
+**Surface inventory** — before proposing structural changes, inventory the contracts in play (APIs, events, schemas, ownership boundaries); after, check that none broke silently. An intentional break is named with its reason, never silent.
+
+**Tells** — the model-default patterns this skill watches for; check them first in Review Mode, never fall into them in Write Mode:
+- Consistency claims without replication/quorum reasoning (Ch 5-9)
+- "Just use a queue" with no delivery-semantics decision (at-least-once vs exactly-once, Ch 11)
+- Partitioning deferred to "scale later" (Ch 6)
+- Storage/QPS numbers with no derivation — nothing is invented
 
 **Calibration** — if the design already follows the book's practices, say so plainly and stop. Don't manufacture findings.
 

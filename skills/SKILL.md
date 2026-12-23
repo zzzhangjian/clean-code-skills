@@ -71,8 +71,9 @@ anti-triggers，杜绝跨域技能误触发。
    产生噪音，不是洞见。
 6. **读技能末尾的 `Agent Working Agreement`。** 每个技能文件都以该章节
    收尾——上述约定在该技能上的绑定（模式、分级、`file:line` 引用、上下文
-   按需加载、自我验证、anti-triggers）。与本文件冲突时，以更具体的技能
-   文件为准。
+   按需加载、自我验证、anti-triggers，以及三层门禁 Floor/Reflex/Finish、
+   冷自审与行为保全、本领域的 model-default tells）。与本文件冲突时，以
+   更具体的技能文件为准。
 
 ## 选择能力
 
